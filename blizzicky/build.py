@@ -95,6 +95,7 @@ BOOT = ".18s"     # LOADING hold before its .3s fade
 PIX_DIR = "pix/"
 PIX_N = 16
 PIX_CUT = 90      # alpha at or over this is solid, under it is gone
+PIX_FADE = 0.40   # how solid the block is over the ASCII closed frame
 
 # ---- the name, as build-time ASCII art ----------------------------------- #
 # The name is rasterised in UnifrakturCook 700 and sampled onto a character
@@ -1277,10 +1278,18 @@ def build_css(pets, man, rooms, order, fx=None, bt=None):
     # layer sits inside .bzk-closed and therefore wears the room's tint
     # filter with it.
     # ======================================================================= #
+    # AND THE BLOCK IS NOT QUITE OPAQUE. Billy, 2026-11-30: "tragedy has
+    # extra pixels drawn on it compared to the other previews. I like these
+    # ... can we put them on the rest". Those extra pixels are the ASCII
+    # closed frame, which every pet already carries on .bzk-closed and which
+    # the pixel block was covering. At PIX_FADE the block still reads as a
+    # block and the characters read through it, so every unfocused pet wears
+    # both, in the room's tint, at the neighbour's scale - and it costs not
+    # one byte more, because the closed frame was already behind it.
     a('.bzk-closed::before{content:"";position:absolute;inset:0;'
       "display:var(--pixd,block);background-image:var(--pix,none);"
       "background-size:100% 100%;background-repeat:no-repeat;"
-      "image-rendering:pixelated}")
+      "opacity:" + ("%g" % PIX_FADE) + ";image-rendering:pixelated}")
     # ============= end REPLACEABLE: THE UNFOCUSED PET'S PIXEL ============== #
     # the reveal: two nested transform steppers, rows outside, columns in
     a(".bzk-win{z-index:3;overflow:hidden;display:none}")
@@ -1553,8 +1562,15 @@ def build_css(pets, man, rooms, order, fx=None, bt=None):
 
     a(".bzk-fo{visibility:hidden;--run:none}")
     focusrules(".bzk-stage", 1)
+    # EVERY VARIABLE THE DEFAULT STATE SETS IS PUT BACK HERE, --pixd
+    # INCLUDED. It was the one that was not, and it is why Tragedy - pet
+    # one, whose focus rules are also the no-target default - kept
+    # --pixd:none while another pet was focused and showed its ASCII
+    # closed frame where every other neighbour showed a pixel block.
+    # Billy liked that texture, so it is now on all of them by the rule
+    # below and not by this omission.
     a(".bzk-pa:target ~ .bzk-stage .bzk-pet{display:none;--flt:var(--tf);"
-      "--hon:none;--rvx:none;--rvy:none}")
+      "--pixd:block;--hon:none;--rvx:none;--rvy:none}")
     a(".bzk-pa:target ~ .bzk-stage .bzk-win{display:none}")
     a(".bzk-pa:target ~ .bzk-stage .bzk-fo{visibility:hidden;--run:none}")
     a(".bzk-pa:target ~ .bzk-stage .bzk-bp{display:none}")

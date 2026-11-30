@@ -21,7 +21,7 @@
 .bzk-pet{position:absolute;left:calc(var(--sz) / -2);top:calc(var(--sz) / -2);width:var(--sz);height:var(--sz);display:none;transform:translateX(var(--x,0px)) scale(var(--s,1));opacity:var(--o,1);will-change:transform;transition:transform var(--slide) cubic-bezier(.3,.7,.2,1),opacity var(--slide) linear}
 .bzk-pet > u,.bzk-pet > span,.bzk-pet > img{position:absolute;top:0;left:0;width:var(--sz);height:var(--sz);display:block}
 .bzk-closed{z-index:2;background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
-.bzk-closed::before{content:"";position:absolute;inset:0;display:var(--pixd,block);background-image:var(--pix,none);background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
+.bzk-closed::before{content:"";position:absolute;inset:0;display:var(--pixd,block);background-image:var(--pix,none);background-size:100% 100%;background-repeat:no-repeat;opacity:0.4;image-rendering:pixelated}
 .bzk-win{z-index:3;overflow:hidden;display:none}
 .bzk-sr{position:absolute;top:0;left:0;width:var(--sz);height:calc(var(--sz) * var(--rr,1));animation-name:var(--rvy,none);animation-fill-mode:forwards;animation-delay:var(--rvd,0s)}
 .bzk-sh{position:absolute;top:0;left:0;width:calc(var(--sz) * var(--rc,1));height:calc(var(--sz) * var(--rr,1));background-size:100% 100%;background-repeat:no-repeat;animation-name:var(--rvx,none);animation-fill-mode:forwards;animation-delay:var(--rvd,0s)}
@@ -406,7 +406,7 @@
 .bzk-stage .bzk-bp.n1{display:block}
 .bzk-stage{--trot:65.7;--tsat:1.86}
 .bzk-stage .bzk-pf{background-image:url(reveal/42-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/33-albino-adult.webp)}
-.bzk-pa:target ~ .bzk-stage .bzk-pet{display:none;--flt:var(--tf);--hon:none;--rvx:none;--rvy:none}
+.bzk-pa:target ~ .bzk-stage .bzk-pet{display:none;--flt:var(--tf);--pixd:block;--hon:none;--rvx:none;--rvy:none}
 .bzk-pa:target ~ .bzk-stage .bzk-win{display:none}
 .bzk-pa:target ~ .bzk-stage .bzk-fo{visibility:hidden;--run:none}
 .bzk-pa:target ~ .bzk-stage .bzk-bp{display:none}
