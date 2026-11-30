@@ -7,57 +7,16 @@
 @keyframes bzk-off{to{opacity:0;visibility:hidden}}
 .bzk-stage{position:absolute;inset:0}
 .bzk-pa{position:absolute;width:0;height:0}
-.bzk-wall{position:absolute;inset:0;z-index:0;background:url(rooms/poster-sky.webp) center center / cover no-repeat var(--ink)}
+.bzk-wall{position:absolute;inset:0;z-index:0;background:url(rooms/poster-garden.webp) center center / cover no-repeat var(--ink)}
 .bzk-rm{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:1;background-position:center center;background-size:cover;background-repeat:no-repeat;background-color:var(--ink);transition:opacity 0s linear var(--mdur),visibility 0s linear var(--mdur)}
 #my-overlay .bzk-rm > video{position:absolute;inset:0;display:none;width:100%;height:100%;object-fit:cover;object-position:center center;image-rendering:auto;transition:display 0s linear var(--mdur);transition-behavior:allow-discrete}
-.bzk-rm.m-sky{background-image:url(rooms/poster-sky.webp)}
-.bzk-rm.m-water{background-image:url(rooms/poster-water.webp)}
-.bzk-rm.m-cathedral{background-image:url(rooms/poster-cathedral.webp)}
 .bzk-rm.m-garden{background-image:url(rooms/poster-garden.webp)}
-.bzk-rm.m-void{background-image:url(rooms/poster-void.webp)}
-.bzk-rm.m-geode{background-image:url(rooms/poster-geode.webp)}
-@keyframes bzk-m-sky{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-sky{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-water{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-water{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-cathedral{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-cathedral{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-garden{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-garden{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-void{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-void{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-geode{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-geode{0%,92%{opacity:.34}100%{opacity:0}}
-@media (max-width:620px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-p.webp);--mb:url(fx/morph-band-f-p.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-p.webp);--mb:url(fx/morph-band-b-p.webp)}}
-@media (min-width:621px) and (max-width:1700px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-s.webp);--mb:url(fx/morph-band-f-s.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-s.webp);--mb:url(fx/morph-band-b-s.webp)}}
-@media (min-width:1701px) and (max-width:2200px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-m.webp);--mb:url(fx/morph-band-f-m.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-m.webp);--mb:url(fx/morph-band-b-m.webp)}}
-@media (min-width:2201px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-l.webp);--mb:url(fx/morph-band-f-l.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-l.webp);--mb:url(fx/morph-band-b-l.webp)}}
-.bzk-pa.da:target ~ .bzk-stage .bzk-rm,.bzk-pa.db:target ~ .bzk-stage .bzk-rm{image-rendering:pixelated}
-.bzk-cb{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;image-rendering:pixelated;overflow:hidden;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-image:var(--mb);mask-image:var(--mb);-webkit-mask-position:0 0;mask-position:0 0}
-.bzk-pa.da:target ~ .bzk-stage .bzk-cb,.bzk-pa.db:target ~ .bzk-stage .bzk-cb{opacity:.34;animation:var(--mrun,none) var(--mdur) steps(24,jump-none) both,var(--crun,none) var(--mdur) linear both}
-.bzk-cg{position:absolute;inset:-448px;display:block;background:var(--tint);image-rendering:auto;-webkit-mask-image:url(fx/churn.webp);mask-image:url(fx/churn.webp);-webkit-mask-size:448px 416px;mask-size:448px 416px;-webkit-mask-repeat:repeat;mask-repeat:repeat;will-change:transform;animation-name:var(--grun,none);animation-duration:0.68s;animation-timing-function:steps(1,end);animation-iteration-count:3;animation-fill-mode:both}
-@keyframes bzk-g-sky{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-water{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-cathedral{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-garden{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-void{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-geode{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-.bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
+.bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
+#my-overlay .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
 .bzk-pa:target ~ .bzk-stage .bzk-rm{opacity:0;visibility:hidden;z-index:1;transition:opacity 0s linear var(--swp),visibility 0s linear var(--swp)}
 #my-overlay .bzk-pa:target ~ .bzk-stage .bzk-rm > video{display:none;transition:display 0s linear var(--swp);transition-behavior:allow-discrete}
-.bzk-pa.f1:target ~ .bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f1:target ~ .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
-.bzk-pa.f2:target ~ .bzk-stage .bzk-rm.m-void{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f2:target ~ .bzk-stage .bzk-rm.m-void > video{display:block;transition:none}
-.bzk-pa.f3:target ~ .bzk-stage .bzk-rm.m-geode{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f3:target ~ .bzk-stage .bzk-rm.m-geode > video{display:block;transition:none}
-.bzk-pa.f4:target ~ .bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f4:target ~ .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
-.bzk-pa.f5:target ~ .bzk-stage .bzk-rm.m-cathedral{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f5:target ~ .bzk-stage .bzk-rm.m-cathedral > video{display:block;transition:none}
-.bzk-pa.f6:target ~ .bzk-stage .bzk-rm.m-water{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f6:target ~ .bzk-stage .bzk-rm.m-water > video{display:block;transition:none}
+.bzk-pa:target ~ .bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
+#my-overlay .bzk-pa:target ~ .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
 .bzk-row{position:absolute;left:50%;top:var(--cy);width:0;height:0;z-index:5}
 .bzk-pet{position:absolute;left:calc(var(--sz) / -2);top:calc(var(--sz) / -2);width:var(--sz);height:var(--sz);display:none;transform:translateX(var(--x,0px)) scale(var(--s,1));opacity:var(--o,1);will-change:transform;transition:transform var(--slide) cubic-bezier(.3,.7,.2,1),opacity var(--slide) linear}
 .bzk-pet > u,.bzk-pet > span,.bzk-pet > img{position:absolute;top:0;left:0;width:var(--sz);height:var(--sz);display:block}
@@ -80,24 +39,75 @@
 .bzk-nm::before{z-index:2;color:var(--text)}
 .bzk-nm::after{z-index:1;color:#93a8a2}
 @keyframes bzk-type{from{opacity:0}to{opacity:1}}
-.bzk-nm.n1{--nmk:1.0234}
-.bzk-nm.n1::before{content:"            *#                             =**                *#     =                              ##+          *\00000a           @@&                            +@@*               @@#   *@@&                           +@@@@&     +*&@@\00000a           &@#                             @@+               @@#    #@@&                         ##=*@@@@= ###&@@@\00000a #@*=&@+   &@#    +&@#+    =&@&*   *&@#    @@#&@*    =#@&=   @@#   +#&@@#  =*@@*   *@#+&&=      +@    &@@&    =@@&\00000a+&@@&&@@*  &@#  +&@*#@@@  *@*#@&+=@@&#@@#  @@#@@@* =&@#&@@+  @@*  @@+ &@@=+@@##@@# #@@#&@@=     #@#    @@@=    @@&\00000a +@@+ *@@= &@#  #@@  &@& =@#      @@= ##   @@+ &@@ =@@= #@@  @@* =@@  =@@# @@= &#  *@@  **      *@@*   +@@    =@@&\00000a +@@=  &@+ &@#  #@@  &@# *@@=     @@##=    @@+ =@@==@@=  @@  @@*  @@=  &@& @@##=   *@@           @@@#  *@*    +@@&\00000a=@@@&*+&= =@@&+ #@@= &@&  @@@###  @@@#+*= #@@&= @@ *@@&+*&  +@@&+ @@@*+&#==@@@#+*  #@@#=         =@@@@@@*     #@@&\00000a #@@@@&   =#@@* *@@@##@&=  &@&+   +#&@@#  +&@&= @& =*&@@#   +&@@+  *&@&=   +#&@@*   *@&            &@@&=     +@@&#\00000a +@@++            =         =         =     =  +@=     =      =                =                    ==      =*=   \00000a #@@=                                         =@+                                                                 \00000a+#+                                           *+                                                                  "}
-.bzk-nm.n1::after{content:"           -                                                 -                                     :            - \00000a          :                                                 -                                           -   -     \00000a                             -            -            :                                                  :       \00000a:                      -        : -    -  -                       :             -                 -  :            \00000a                        -                 -                      -                                    :       -   \00000a                                 :      : -   -   :        :        -     -           -                   -       \00000a                                          -             :  -     -        -                     -    :            \00000a                        --       -                -       -      -               -                                \00000a-      :                  -                                       -                -   -          -               \00000a            --     :  -                               -        :     -:       :      ::                           \00000a                                                                                                                  \00000a   -                                                                                                              "}
-.bzk-nm.n2{--nmk:0.9972}
-.bzk-nm.n2::before{content:"            *#                             =#*                *#     =                              ##=        ==    \00000a           @@&                            *@@+              =@@#   *@@#                           *@@@@#     +&@@@#  \00000a           &@#                            =@@=               @@*    #@@&                         #*=*@@@&   #@=*@@@@=\00000a #@*=&@+   &@#    +&@#+    =&@&*  =*@@*   =@@*&@+    =&@&    @@*   +#&@@*  =#@@*   #@#+@#       *@   =@@@& +@@#= &@@#\00000a+&@@&&@@*  &@#  *@@*#@@&  *@*#@&++@@##@@# =@@#@@@+ =&@*&@@=  @@* =@@+ &@@ +@@##@@* &@@*&@@      &@*   =@@@  &@@+ &@& \00000a +@@+ *@@= &@#  #@&  @@# +@#      @@= &#  =@@= @@@ +@@  &@@  @@* =@@  =@@*=@@  &*  #@@  **      #@@+   #@@   *  *@#  \00000a +@@=  &@+ &@#  #@&  @@# *@@=     @@##=   =@@= +@@ +@@  =@@  @@* =@@=  @@#=@@##    #@@          =@@@*  #@+     #&=  =\00000a=@@@&*+&= =@@&+ #@@= @@&  @@@### =@@@#+*  #@@#= @@ #@@#+#&  *@@&+ @@&*+&# +@@@*+*  &@@#          +@@@@@@+    =&@&##&#\00000a #@@@@&   =#@@* *@@@*#@&   &@&=   +#&@@*  *&@&  @# =#&@@*   +&@@+ =#&@&    +#&@@+   #@&           =&@@&     #@@@@@@@+\00000a +@@++            =         =         =     =  *@      =      =                                     ==     ==     == \00000a #@@=                                         =@+                                                                    \00000a+#+                                           *+                                                                     "}
-.bzk-nm.n2::after{content:"           -                                                 -                                     -             :   \00000a          :                                                                                                        - \00000a                             -                         :                                                 -           \00000a:                      -        :      -                 -        :             :        -                      :    \00000a                        :                                                :                -               ::        :\00000a                                 -            -       -             -        -                                -      \00000a                                 -                -   -    :                   -                                     \00000a                        --              -                 :      -       -       -     -                             \00000a-      :                - -                   -:                       -  :        -   -               -   -         \00000a            --        -              :           -    -        :     -:       :-     -                       -----  :\00000a                                                                                                                     \00000a   -                                                                                                                 "}
-.bzk-nm.n3{--nmk:0.9972}
-.bzk-nm.n3::before{content:"            *#                             =#*                *#     =                              ##=      *=      \00000a           @@&                            *@@+              =@@#   *@@#                           *@@@@#    *@@@@@&&+\00000a           &@#                            =@@=               @@*    #@@&                         #*=*@@@&   &####@&= \00000a #@*=&@+   &@#    +&@#+    =&@&*  =*@@*   =@@*&@+    =&@&    @@*   +#&@@*  =#@@*   #@#+@#       *@   =@@@&      &@+  \00000a+&@@&&@@*  &@#  *@@*#@@&  *@*#@&++@@##@@# =@@#@@@+ =&@*&@@=  @@* =@@+ &@@ +@@##@@* &@@*&@@      &@*   =@@@    +@@@@* \00000a +@@+ *@@= &@#  #@&  @@# +@#      @@= &#  =@@= @@@ +@@  &@@  @@* =@@  =@@*=@@  &*  #@@  **      #@@+   #@@     =#@@@+\00000a +@@=  &@+ &@#  #@&  @@# *@@=     @@##=   =@@= +@@ +@@  =@@  @@* =@@=  @@#=@@##    #@@          =@@@*  #@+  #&    @@#\00000a=@@@&*+&= =@@&+ #@@= @@&  @@@### =@@@#+*  #@@#= @@ #@@#+#&  *@@&+ @@&*+&# +@@@*+*  &@@#          +@@@@@@+  &@@+   &@ \00000a #@@@@&   =#@@* *@@@*#@&   &@&=   +#&@@*  *&@&  @# =#&@@*   +&@@+ =#&@&    +#&@@+   #@&           =&@@&    =&@@##&*  \00000a +@@++            =         =         =     =  *@      =      =                                     ==       =++=    \00000a #@@=                                         =@+                                                                    \00000a+#+                                           *+                                                                     "}
-.bzk-nm.n3::after{content:"           -                                                 -                                     -        :        \00000a          :                                                                                                          \00000a                             -                         :                                                 -           \00000a:                      -        :      -                 -        :             :        -                  -  -     \00000a                        :                                                :                -               :          \00000a                                 -            -       -             -        -                                       \00000a                                 -                -   -    :                   -                                 -   \00000a                        --              -                 :      -       -       -     -                            -\00000a-      :                - -                   -:                       -  :        -   -               -             \00000a            --        -              :           -    -        :     -:       :-     -                               \00000a                                                                                                                     \00000a   -                                                                                                                 "}
-.bzk-nm.n4{--nmk:1.0057}
-.bzk-nm.n4::before{content:"            *#                             +#=               =#+     =                             +#*        =*##  \00000a           @@#                            #@@               *@@=   &@@*                           &@@@@+      &@&=  \00000a           &@#                            +@@               =@@=    &@@+                        =&++&@@@*    #@# &+ \00000a #@*=&@+   &@#    *@@#+    =&@&+  =#@@*   +@@*&&=    +&@#   =@@=   *#&@@   +&@&+  =&&+#@*       &#   #@@@=  +@#+@@= \00000a+&@@&&@@*  &@#  *@@*#@@&  #&*#@&=+@@#&@@* +@@#@@@= *@@*@@&  =@@= *@@ =@@& &@@*&@&==@@&*@@&     =@@    #@@#  @# #@@  \00000a +@@+ *@@= @@#  &@&  @@* *@*     =@@  &*  *@@ +@@& #@@  @@# +@@= #@&  #@@ #@& =&=  @@#  #       @@&    @@* &@**&@@##\00000a +@@=  &@= @@#  #@&  @@* #@@     =@@##    *@@  *@@ #@@  *@# +@@  *@&  +@@+#@@*#    @@*          #@@&= =@& *@@@@@@@@&\00000a=@@@&*+&= +@@&+ &@@= @@& =@@@##* +@@@*+*  &@@* =@& &@@#+##  #@@# *@@&*+@* #@@&*++ =@@@+          &@@@@@&       @@@= \00000a #@@@@&   =&@@+ *@@@*#@#  =&@&=   +#&@@+  *@@# =@* +#@@@+   *@@&  +#@@#   =*#@@&   +&@*           *@@@*       *@@@+ \00000a +@@++      =     =         =               =  #&     =       =      =                              +         +=    \00000a #@@=                                         *@                                                                    \00000a+#+                                           *=                                                                    "}
-.bzk-nm.n4::after{content:"           -                                                        -                                             - \00000a          -                                  -                    :                              -           :    : \00000a                             -               -         :           -                                            -   \00000a:                      :               :                          -     -                                           \00000a                                                          :         :                             -        -      - \00000a                                    -:       :         :                 -             : -     -   :  :             \00000a                            -         -                        -                                                    \00000a                    :   :               ::    -                 -                                       :     :    :\00000a-      :                -        :       :    :                 -               -                                   \00000a             -        -              --                -                      -:     -             - :          -   \00000a                                                -                                                                   \00000a   -                                         -                                                                      "}
-.bzk-nm.n5{--nmk:1.0057}
-.bzk-nm.n5::before{content:"            *#                             =#*                *#     =                              ##=      =**+++ \00000a           @@&                            +@@+               @@#   *@@&                           +@@@@#     *@@@@# \00000a           &@#                             @@+               @@#    #@@&                         ##=*@@@@    &*+++  \00000a #@*=&@+   &@#    +&@#+    =&@&*   *&@#    @@#&@+    =#@&    @@#   +#&@@#  =#@@*   #@#+&#       +@    &@@&  =@@@&#= \00000a+&@@&&@@*  &@#  *@@*#@@@  *@*#@&+=@@&#@@#  @@#@@@* =&@#&@@+  @@*  @@+ &@@ +@@##@@# #@@*&@@=     #@#    @@@= *&&@@@@*\00000a +@@+ *@@= &@#  #@&  &@& =@#      @@= ##  =@@+ &@@ +@@= #@@  @@* =@@  =@@*=@@  &#  *@@  **      #@@*   *@@      =&@@\00000a +@@=  &@+ &@#  #@&  &@# *@@=     @@##=   =@@= =@@=+@@=  @@  @@*  @@=  &@& @@##=   *@@           @@@#  #@* *+    *@#\00000a=@@@&*+&= =@@&+ #@@= &@&  @@@###  @@@#+*= #@@#= @@ #@@&+*&  +@@&+ @@@*+&# =@@@*+*  &@@#          =@@@@@@*  &@&+ =@# \00000a #@@@@&   =#@@* *@@@##@&=  &@&+   +#&@@#  +&@&= @& =#&@@*   +&@@+  *&@&=   +#&@@*   #@&            &@@&=   #@@@@&+  \00000a +@@++            =         =         =     =  +@      =      =                =                    ==       =+=    \00000a #@@=                                         =@+                                                                   \00000a+#+                                           *+                                                                    "}
-.bzk-nm.n5::after{content:"           -                                                 -                                     -               -\00000a          :                                                 -                                           :           \00000a                             -            -            :                                                 -          \00000a:                      -        : -    -  -              -        :             -        -        -  -              \00000a                        -                 -                      -       -                            -             \00000a                                 :      :     -            :        -        -        :                   :         \00000a                                                        -  -     -        -                     -    :              \00000a                        --       -                -       -      -       -       -     -                       :    \00000a-      :                  -                                       -       :        -   -          -                 \00000a            --        -                          -    -        :     -:       :      ::                             \00000a                                                                                                                    \00000a   -                                                                                                                "}
-.bzk-nm.n6{--nmk:1.0057}
-.bzk-nm.n6::before{content:"            *#                             =**                *#     =                              ##+        &#   \00000a           @@&                            +@@*               @@#   *@@&                           +@@@@&     =@*    \00000a           &@#                             @@+               @@#    #@@&                         ##=*@@@@=  =@+     \00000a #@*=&@+   &@#    +&@#+    =&@&*   *&@#    @@#&@*    =#@&=   @@#   +#&@@#  =*@@*   *@#+&&=      +@    &@@&  @& #@&= \00000a+&@@&&@@*  &@#  +&@*#@@@  *@*#@&+=@@&#@@#  @@#@@@* =&@#&@@+  @@*  @@+ &@@=+@@##@@# #@@#&@@=     #@#    @@@=*@@#*&@@+\00000a +@@+ *@@= &@#  #@@  &@& =@#      @@= ##  =@@+ &@@ =@@= #@@  @@* =@@  =@@# @@= &#  *@@  **      *@@*   +@@ &@@   &@@\00000a +@@=  &@+ &@#  #@@  &@# *@@=     @@##=   =@@+ =@@==@@=  @@  @@*  @@=  &@& @@##=   *@@           @@@#  *@* #@@*  +@&\00000a=@@@&*+&= =@@&+ #@@= &@&  @@@###  @@@#+*= #@@&= @@ *@@&+*&  +@@&+ @@@*+&#==@@@#+*  #@@#=         =@@@@@@*   &@@#+*& \00000a #@@@@&   =#@@* *@@@##@&=  &@&+   +#&@@#  +&@&= @& =*&@@#   +&@@+  *&@&=   +#&@@*   *@&            &@@&=     *@@&*  \00000a +@@++            =         =         =     =  +@=     =      =                =                    ==              \00000a #@@=                                         =@+                                                                   \00000a+#+                                           *+                                                                    "}
-.bzk-nm.n6::after{content:"           -                                                 -                                     -          -  -  \00000a          :                                                 -                                           -       -   \00000a                             -            -            :                                                        :   \00000a:                      -        : -    -  -                       :             -                 -  -     :  -     \00000a                        -                 -                      -                                    :             \00000a                                 :      :     -   :        :        -     -           -                   -         \00000a                                                        :  -     -        -                     -    :              \00000a                        --       -                -       -      -               -                                 -\00000a-      :                  -                                       -                -   -          -                 \00000a            --     :  -                               -        :     -:       :      ::                        -    \00000a                                                                                                                    \00000a   -                                                                                                                "}
+.bzk-nm.n1{--nmk:1.7413}
+.bzk-nm.n1::before{content:"  *@&&&&&&&&&                                                      \00000a #&##@@@@&&@+                                     +&@#             \00000a   =&&@@@*                                         #@@#            \00000a  #@# #@@*   =&#=#&=    #@#+     =#&#=    +#@*    =*&@@*   &#+ =&#=\00000a=@@@  #@@*   +@@&#@@* #@&#@@@+ =&@*&@@&  @@&#@@# @@* &@@  +@@& +@@*\00000a#@@@  &@@*    @@* =& =@@= *@@  *@&  &@#  @@+ #&  @@= =@@*  @@* =@@ \00000a &@@# @@@*    @@+    =@@= *@@  *@&  &@#  @@##+   @@=  @@&  @@+ +@* \00000a  &@@@#     =*@@&=   =@@* *@@= *@@ *@@&  @@@#++= @@&*=&&=  @@= #&  \00000a   +&@@@&&&&* *&@*   =&@@&*@@* +&@@=*@@# +#&@@#  =#&@&=   +&@&*&   \00000a      ===               =        &=  #&=     =               #&    \00000a                               +@@@@@#                    =*&&     \00000a                                =++*=                     *&*      "}
+.bzk-nm.n1::after{content:"             -                                      -              \00000a                                                                   \00000a           :                                                       \00000a :                     -    -                 :           -        \00000a    :                -                  -       -       -          \00000a    -        -      -                          --         :       :\00000a:            -                                  -         -        \00000a -     -                          -             :         -        \00000a             -                                                     \00000a     :   -      -      -   ::   -                   --         -   \00000a                                                              :    \00000a                               -                         :         "}
+.bzk-nm.n2{--nmk:2.7132}
+.bzk-nm.n2::before{content:"    *&#*=             =*#      +#=         \00000a  +&&&@@@*          =@@@=     #@@          \00000a+&@@   ++            #@@      *@@          \00000a @@@#===+=   +&@#+   #@@#@@=  +@@   =#@&*  \00000a =@@@@@@@* *@@*&@@&  *@@*&@@  *@@  *@@#&@@*\00000a  =@@@     &@&  @@#  *@@  &@# *@@  +@@  &* \00000a   +@@&    &@&  @@#  *@@  +@& *@@  +@@*#=  \00000a    *@@&   &@@  @@&  &@@#+##  &@@* *@@@*++ \00000a+@*  #@@*  #@@@#&@&= *#@@@*   #@@&  *&@@@* \00000a#@@&= @*     +   =      +=      +      ==  \00000a *@@@&+                                    \00000a   #&=                                     "}
+.bzk-nm.n2::after{content:"         :               -                 \00000a                                 -         \00000a      :                 :-       -         \00000a-                 :              :         \00000a                   :        -    :         \00000a      -                          :         \00000a       :                                   \00000a -      :     -             :     :       :\00000a                             -    --       \00000a     -      : :                -           \00000a                                           \00000a  -                                        "}
+.bzk-nm.n3{--nmk:2.1212}
+.bzk-nm.n3::before{content:"      +#&*                                             \00000a  =*&@@@@@&                                            \00000a#@@&=@@# *=                                            \00000a@@@  @@#      #@&=  =@&+#&+  #@#=&@+    =&@@&#  =#@@*  \00000a@@@= @@#    &@#&@@* =@@&#@@#+&@@&&@@*  #&=+#@  +@@#&@@*\00000a&@@&*@&*    @@+ *@@  @@*  #  +@@+ *@@=+@@**@@+ =@@  &* \00000a=@@@@+      @@+  @@= @@+     +@@+  &@+ #@#  &@ =@@##   \00000a =&@@@@&&# *@@&**&= +@@&+   =@@@&*+&=  #@*+=## +@@@*+* \00000a    *&@@@= =*&@@#    +&@*    #@@@@&   =+#&@&=   +#&@@+ \00000a       ==      +             +@@++                     \00000a                             #@@+                      \00000a                            +#+                        "}
+.bzk-nm.n3::after{content:"     :    -                                            \00000a                                                       \00000a        -      :                          :            \00000a   -         -              :                 -      : \00000a           -                                 -         \00000a           -       --    - :                       :   \00000a           -        -                     :-  -     -  \00000a                                      -       -       :\00000a   -                        -      :           :       \00000a              -        -                  -        --  \00000a                                                       \00000a                               -                       "}
+.bzk-nm.n4{--nmk:1.8519}
+.bzk-nm.n4::before{content:"   #@&&&&&&&&&&&*                                              \00000a  &@@@@@@@@@@@@&                &     &=                       \00000a *+= +@@@@@&=*#               =@&    &&                        \00000a    #@&*@@@&                 +@@&++=@@&++                      \00000a  +@@&  @@@&       +&@&#+   +@@@@@@@@@@@@    *&@&=      +&@&=  \00000a #@@@   @@@@     +&@&&@@@@* =#@@#==#@@&==  #@&&@@@+   *@@&@@@* \00000a&@@@@   @@@@    =@@@  +@@@   #@@*  *@@#   *@@# +@@@+ *@@& =@@@+\00000a+@@@@+ =@@@@     @@@  =@@@   #@@*  *@@#   *@@#  *@@& +@@&  +@@&\00000a *@@@@=#@@&#     @@@  =@@@   #@@*  *@@#   *@@#   @@* *@@&   @@#\00000a  +@@@@@+       +@@@+ =@@@= =@@@&*=&@@@*  &@@@*+*@+  &@@@#+*@+ \00000a    #@@@@&###&@&#@@@@&#@@@# +&@@@#+&@@@#  #&@@@@&    #&@@@@&=  \00000a      *##&##*=    *&#   #+    =#+   =#+      *&#        *&&    "}
+.bzk-nm.n4::after{content:"                                                               \00000a                               - -   :                         \00000a               :                    -                          \00000a   :                 -                         -          -    \00000a       -                                                       \00000a:    - -                                  -          -         \00000a       -            -                                          \00000a                :                                              \00000a                :                                              \00000a               -                        -                      \00000a   -                                    ::       -             \00000a     -        :  :   - -                    -          -   :   "}
+.bzk-nm.n5{--nmk:1.9126}
+.bzk-nm.n5::before{content:"   #@&&&&&&&&&&&*               +#=                          \00000a  &@@@@@@@@@@@@&            =*&@@+                           \00000a *+= =@@@@@@=*#              &@@@                            \00000a    #@&*@@@@                 *@@&  =                         \00000a  +@@&  @@@@       =&@@#+    +@@@#@@#      *@@&       *&@&=  \00000a #@@@=  @@@@     =&@&&@@@@#  +@@@#@@@&  =#@&&@@@+   #@@&@@@* \00000a&@@@@   @@@@    =@@@= =@@@   +@@&  &@@+ #@@# +@@@= *@@& +@@@+\00000a+@@@@+  @@@@     @@@   @@@   +@@&  =@@& #@@#  *@@# *@@&  +@@&\00000a *@@@@=*@@&#     @@@   @@@   +@@&   &@# #@@#   @@* *@@&   @@#\00000a  +@@@@@+       =@@@*  @@@+  #@@@#+*@*  &@@@*+*@+  &@@@*+*@+ \00000a    #@@@@&###&@&#@@@@&&@@@&  *&@@@@@=   #@@@@@&    #&@@@@&=  \00000a      +##&##*+    +##=  #+      *&&       =*&#        *&#    "}
+.bzk-nm.n5::after{content:"                                                             \00000a                                                             \00000a               -            -                                \00000a   :                 -            -          -          -    \00000a       :                 :                :    -             \00000a:      :                                           -         \00000a     - -                  -       -                          \00000a       -            - -   -                                  \00000a                    - -   :                                  \00000a               -      -                                      \00000a   -                       -           -       -  :          \00000a     -        -  :     :       -   -                 -   :   "}
+.bzk-nm.n6{--nmk:2.2876}
+.bzk-nm.n6::before{content:"       *&&*=                                       \00000a     #@@@@@@@#*+                    &=             \00000a   #@@@@@+#@@@@#                  =@@              \00000a =@@=#@@&  #@@+      =           +@@&**      =     \00000a*@@# *@@@*@@@@@*    &@@#  *@@&= +@@@@@@    *@@@@&#=\00000a@@@* #@@@=+#@@@@&  =@@@#  &@@@   #@@&==  =&#*##@&= \00000a&@@& #@@@    #@@@@  &@@#  *@@@   *@@#   +@@#  #@&  \00000a+@@@&@&*      &@@+  &@@*  *@@@   *@@#   =@@@&#*@@* \00000a #@@@@#       &@=   &@@*  *@@&   #@@#    *@&=  +@@=\00000a  +@@@@@&*==+&#     @@@# +&@@@=  @@@@*   #@#+   @# \00000a    *@@@@@@@#=     +@@@@@*&@@@* +&@@@&= *&@@@@@&=  \00000a      =#&&*          #&+   *&=    +&*      =*&#    "}
+.bzk-nm.n6::after{content:"      :                             --             \00000a    -           -                  -               \00000a  :             -                                  \00000a          :                -:               - -    \00000a                   -                               \00000a                 -       :    : -                  \00000a         :                                   -     \00000a        -                                          \00000a       -                                           \00000a               :        -       -     :      - -  -\00000a   :                                               \00000a           -        -                              "}
+.bzk-nm.n7{--nmk:1.9774}
+.bzk-nm.n7::before{content:"     *&&*=              *+     ##*+ =##***=     =   +#=    \00000a   #@@@&@@@&+           @&+  +@@&@#*@&&@@@#    &+  #@@     \00000a +@*&@@ =@@+           =+   +@@#  #@@*  *    =@@+= *@@     \00000a#@& &@@#@@@&=  *@#+&&= =@@#  @@@@* @@@@=#@& =@@@@& *@@*&&  \00000a@@& &@@ =#@@@* *@@##@@+=@@#  @@@+  @@&+ &@@  *@@   *@@#@@@ \00000a#@@+@@#   =@@& +@@= +#  @@*  @@&   @@#  #@@  *@@   *@@ +@@&\00000a @@@@=     @#  +@@      @@*  @@&   @@#  &@&  *@@   *@@  #@@\00000a  #@@@&*+*#+   #@@&=   =@@#  @@#   @@+  &@@= &@@#  &@@* =@&\00000a   =#@@@&+      *@@=   +&@*  @@   =@&   #@&  *@@*  *@@# +@*\00000a      =                     =@*   +@+                =  #& \00000a                            *&    ##                   *@  \00000a                            #=    &                    *   "}
+.bzk-nm.n7::after{content:"    :                     -   -    -                       \00000a  :                    -                   -  -       :    \00000a                                -:    -  -                 \00000a                                  -        -             - \00000a       :                         --    -        :         -\00000a                       -          :                        \00000a-                 -    -          -                        \00000a -                         :      -         -    -:    -   \00000a               :            :  -       :   -      -    :   \00000a       -          -      -               -     -           \00000a                                                         - \00000a                                   :                  - -  "}
+.bzk-nm.n8{--nmk:2.4306}
+.bzk-nm.n8::before{content:"    *&#*=                            +          \00000a  +&&&@@@#                          &*          \00000a+&@@   ++                          &@+=         \00000a @@@#===++  +&@&+   &&**@#==&&+   @@@@@   +&@#  \00000a  @@@@@@@# @@@#@@&= @@@*&@@&#@@&  *@@=  *@@*@@& \00000a  =@@@     &@# +@+  &@& +@@+ @@&  *@@   &@&  @@#\00000a   =@@&    &@&*#    @@& +@@+ @@#  *@@   &@&  *@&\00000a    +@@&   &@@&+++  @@& +@@* @@&  &@@#  @@@*=## \00000a+@*  #@@#  +#&@@@=  &@& *@@* &@&  *@@&  *&@@@*  \00000a#@@&= @*       +     =    =   =     =      +=   \00000a *@@@&+                                         \00000a   #&=                                          "}
+.bzk-nm.n8::after{content:"         -                                      \00000a                                   :            \00000a      :                           -             \00000a-                  -             -              \00000a -                 -                  :        :\00000a      -                              -      -   \00000a       :                             :          \00000a -      :              -    :   -:    -         \00000a                   -   -        :-    -:        \00000a     :        : -        :                :     \00000a                                                \00000a  -                                             "}
+.bzk-nm.n9{--nmk:1.2963}
+.bzk-nm.n9::before{content:" &&#*+ =#&=                                                         *=                    \00000a*&@@@@&@@@@*                                                       *@&+                   \00000a  #@@@**@@@@=                                                      *=                     \00000a  #@@#   &@@#  *&@#   =&#+#&+  #@* &&+    *&@*   +@#=#&=    #@@&#+ *@&+   =&@#   +@#+#&*  \00000a  #@@#   =@@*=@@&#@@# +@@&#@@#*@@@&&@@# +@@&&@@# #@@&&@@* =@++*@*  #@@+ +&@#@@&  *@@&#@@@ \00000a  #@@*    &@= @@+ #&=  @@* =&= +@@+ #@@+=@@= &&  +@@+ +&  @@#=&@#  *@@= #@@  &@& =@@* #@@ \00000a  &@@#    &&  @@##*    @@*     +@@+  &@* @@*#+   +@@=     #@&+ &@+ *@@  #@@  +@@ +@@+ #@@ \00000a+@@@@@@&**&   @@@#=== =@@&=    *@@#==&* =@@@*==  *@@#     +@*  =@* *@@+ &@@*=*&  +@@* &@@ \00000a  &@@@@@@&    *&@@@&   #@@#    #&@@@@+   #&@@@&  =#@@*   =#&@@@#   #@@* *&@@@#   *@@# #@@+\00000a  @@@# =*        =*      +        +*        =+      +        =+     ==     *+      +   +  \00000a  @@#=                                                                                    \00000a +*                                                                                       "}
+.bzk-nm.n9::after{content:":                                                                  :                      \00000a                                                                                          \00000a                                                                                          \00000a        -     :    -              -      -    :                               :           \00000a                     :                                                         -         -\00000a                      -                        -        --                  :             \00000a -                    -                 -                             -                   \00000a           - :                                 -     -       -                 -         -\00000a          -  :      - -                 -      :                :      :                  \00000a         -              :        -  -              -                      -       -     - \00000a -                                                                                        \00000a   :                                                                                      "}
+.bzk-nm.n10{--nmk:2.0115}
+.bzk-nm.n10::before{content:" &&#*= =&#                                                \00000a+&@@@@&@@@@+                                              \00000a  &@@@+*@@@@                                              \00000a  #@@#   @@@* &@**@#    +&@&*    &&*  &&*  *&@#=  +@&+#&+ \00000a  #@@*   +@@+ &@@*&@@ +&@*#@@@   @@&  @@& @@&#@@& +@@&#@@#\00000a  #@@*    @@  #@@  #+ #@@  &@&   @@#  @@+ @@+ #&  =@@*  # \00000a =&@@#    &*  #@&     #@@  &@&   @@* =@#  @@&#+    @@+    \00000a=&@@@@@&##&   &@@*    #@@= &@@   @@+ *&   @@@#++= +@@&+   \00000a  &@@&&@@#    =#@&    *@@@#*@&= =&@@#@    +*&@@#   +&@+   \00000a  @@@#  =               =          *@=        =           \00000a =@&*                           =*&&                      \00000a +                              *&*                       "}
+.bzk-nm.n10::after{content:":         -                                               \00000a                                                          \00000a            -                                             \00000a        -    :      -        -  -   :-    -               \00000a                     -        - -    -   -       :        \00000a            -                                   -      - :\00000a      -                                           -       \00000a                  -           -                           \00000a                  :                   -                   \00000a                -        :  -                        -    \00000a     :                              -                     \00000a  -                                                       "}
+.bzk-nm.n11{--nmk:2.7778}
+.bzk-nm.n11::before{content:"   *&&&#+          +=                     \00000a #@@@@@@@@&*       @@@*               =@  \00000a     +*&@@@@@*    *@*                +@&  \00000a  +*#&@& *@@@@&   =                 *@@&**\00000a  +@@@@+   &@@@#  +@@&+  &@&+*@&+  *@@@@@@\00000a   @@@@+    @@@@+ #@@@= +@@@@&@@@# =&@@#==\00000a   &@@@+    *@@@& =@@@   &@@#  &@#  #@@*  \00000a   &@@@#    *@@@@ =@@@   &@@*   +   #@@*  \00000a  *@@*      &@@#= =@@@   &@@*       #@@*  \00000a=&@@@@@#*++&@#=   +@@@+  @@@@+     =@@@&+ \00000a =*#&@@@@@@&=     #@@@#  #@@@@=    *@@@@& \00000a      =*&&=        +&+     *&        +&*  "}
+.bzk-nm.n11::after{content:"         -                             -- \00000a-           -     :                     - \00000a   :-                :                    \00000a        -          --     -   :           \00000a          -             -                 \00000a           :                              \00000a                      -       -           \00000a                      -                   \00000a                                          \00000a                        -                 \00000a-                       -                -\00000a                          :  -            "}
+.bzk-nm.n12{--nmk:2.3333}
+.bzk-nm.n12::before{content:"      =#&#=  =#*               *=               = \00000a   +#@@@@@@ *@@+              *@&=             &+ \00000a*&@&=@@@ +* +@@+              *=              &@+ \00000a@@@+ &@@    =@@*#@+   &&+*&*  *@&+   =&@&## =@@@@@\00000a@@@+ &@@    +@@&@@@+ =@@@#@@& #@@+  #&+*&@=  #@@= \00000a&@@& @@&    +@@==@@@  @@#  &+ *@@= #@@=*@@=  *@@  \00000a+@@@@*      +@@= +@@+ @@#     *@@  =@@# +@&  *@@  \00000a +@@@@&#**= #@@*  @@= @@&=    #@@+  &&=  #&  &@@* \00000a   +#@@@@&  &@@@+ @@  #@@&    &@@* *#@@@@+  =#@@& \00000a      =+#     *  =@+    +      +=      *       +  \00000a                 &#                               \00000a                ##                                "}
+.bzk-nm.n12::after{content:"                              -                   \00000a  -        -                                  :   \00000a        -                                    -   -\00000a                     -                     -      \00000a                             -              :    -\00000a    -   :           :     -                       \00000a                                 -     :          \00000a                     -             -   :   -:    :\00000a           -         -    :                      -\00000a         :   - -       :              - -     -   \00000a                :                                 \00000a                                                  "}
+.bzk-nm.n13{--nmk:2.3333}
+.bzk-nm.n13::before{content:"    +#@&#+                +#*               +#+=  \00000a +&@&&&@@@@&*=          #@@&               #@@&@@+\00000a+*   =##=*&@@&           @@#               *@@=+@+\00000a   #@@&   *@@=  &&+*&*   @@&&@#     *@&+   +@@+#+ \00000a   &@@@&&&&@@= =@@@#@@&  @@&#@@&  #@&&@@*  &@@@@& \00000a   #@@&###&@@=  @@&  &*  @@# +@@+ @@* *@@+ *@@=   \00000a   #@@+   *@@=  @@#      @@#  &@* @@*  &@* *@@    \00000a   @@@    *@@#  @@&=    =@@&+=&* +@@&==&*  #@@+   \00000a  +@@=    +&@&  *@@&    =#@@@@+  +&@@@@=  =&@@@=  \00000a  &@+       +     +        =*       +*      =*    \00000a #&                                               \00000a**                                                "}
+.bzk-nm.n13::after{content:"   :      -              -                      - \00000a                                                  \00000a  -           -         -    -                    \00000a  -            -        :          :             :\00000a                       :         :               :\00000a                    :            -             -: \00000a                                 -            -   \00000a               -                                  \00000a              -:    -                             \00000a                             -        :           \00000a   -                                              \00000a                                                  "}
+.bzk-nm.n14{--nmk:1.9774}
+.bzk-nm.n14::before{content:"        =#&#=                +#*                           \00000a     +#@@@@@@&            #&@@#                            \00000a =*&@&@@@&#@@+            +@@@+                            \00000a&@@@* #@@#  +      ==      @@@= *      =                   \00000a@@@@  #@@#       +&@@&     @@@&@@@+  =&@&+#@&+    =#@@@#+  \00000a@@@@  #@@&     *&@&&@@@+   @@@#&@@@+ =@@@&#@@@# =#@@#&@@@@ \00000a&@@@+ &@@@     @@@+ *@@@   @@@= *@@@  &@@*  &@+ &@@#  #@@# \00000a*@@@@#&#+      @@@+  #@@#  @@@=  &@@= &@@*   =  #@@*  #@@# \00000a &@@@@#=       @@@+  =@@+  @@@=  +@@  &@@+      #@@*  #@@# \00000a  *@@@@@@&&&# =@@@&*+#&   +@@@&*+&&   @@@@+     #@@&  #@@& \00000a    +#@@@@@&  =#@@@@@#    +#@@@@@#    *&@@&     &@@@@&&@@@+\00000a       =*#&=     =*&*        =#&+       +#       =#&+  +#  "}
+.bzk-nm.n14::after{content:"                            -                              \00000a    -                    -                                 \00000a                                                           \00000a                          -    : -         -        --     \00000a                      -   :                              : \00000a                          :                               -\00000a                        -                  -               \00000a         :                                  -              \00000a                                    -                      \00000a                       -           : -              :     :\00000a   :        :                              -               \00000a                                          :              - "}
+.bzk-nm.n15{--nmk:2.2013}
+.bzk-nm.n15::before{content:"        +#@#+                                        \00000a     =#@@@@@@@#+                                     \00000a   #@@@# +#@@@@&=                                    \00000a   &@@@#  +&@@+         =        =   =         =     \00000a   *@@@#*@@@@@@#      *@@@&*    &@&*#@@*     *&@@#=  \00000a   *@@@&+=+*@@@@&   *@@&&@@@@*  &@@@*@@@@* *@@@&@@@&+\00000a   *@@@*     &@@@& *@@@  +@@@   #@@#  @@@+ +@@&  &@& \00000a   #@@@*     =@@@# =@@@  =@@@   &@@#  @@@= =@@& +&+  \00000a  =&@@&*     +@@&  =@@@  =@@@   &@@*  @@@  =@@@&#    \00000a=#@@@@@@@#= =@@*   =@@@+ =@@@+  &@@&  @@@* +@@@@*+++ \00000a    +#@@@@@&&+     +@@@@&#@@@#  @@@&  @@@# =#&@@@@@+ \00000a       +&&*          *&*   #+    *#    #+      =*#   "}
+.bzk-nm.n15::after{content:"             :                                       \00000a                                                     \00000a  -     :                                            \00000a  :                                             -    \00000a                :           -  -        -   -        \00000a                 -             -                     \00000a            :                :       -              -\00000a                                                     \00000a        :        :                   :   -           \00000a                                    --               \00000a   -                           -    -                \00000a           -        :   - -           -           -  "}
+.bzk-nm.n16{--nmk:1.9126}
+.bzk-nm.n16::before{content:" *@&&&####             +**++=             +                  \00000a=&&&@@@@@=            #@@@@@@#           #@&    &+           \00000a      =&@            &@@  =*             #     &@            \00000a      &@@+  &#=#&+   *@@@& &&*  &#=#&+   #@#  &@@@&  &#+ =&#=\00000a      *@@* +@@&#@@@  *@@#+=@@# +@@&*@@@  &@@  #@@   +@@& +@@*\00000a=     =@@#  @@* #@@  *@@=  @@#  @@* #@@  #@@  *@@    @@* =@@ \00000a#@+    @@*  @@+ #@@  *@@=  @@#  @@* #@@  &@&  *@@    @@+ +@* \00000a&@@@#+*&+  =@@# &@@= *@@   @@& =@@# #@@= &@@= &@@*   @@= &&  \00000a +#@@@*    +&@* *@&  #@*  =&@# +&@* +@&= &@&  *@@#  +&@&#&   \00000a                     #@     =                          #&    \00000a                     @+                             =*&&     \00000a                     #                              *&*      "}
+.bzk-nm.n16::after{content:"                                         - :     -           \00000a                                            -  :             \00000a         -              :   :             -   -  -:          \00000a           -              -    -            --      -        \00000a                   -                   -:    :   --          \00000a           -                   -                    :       :\00000a           -                   -                    -        \00000a                          :   :              -    - -        \00000a                   -                    :   -:               \00000a    --       -   -               -   -    -     -        :   \00000a                                                        :    \00000a                    -                              :         "}
+.bzk-nm.n17{--nmk:1.0903}
+.bzk-nm.n17::before{content:"     =*&&++*                                            +#               *=                                \00000a   *@#&@@&@@#                                          &@@              +@&+                               \00000a +@@+ #@@*&@@@+                                        #@@              +=                                 \00000a#@@&  #@@+ +@@@@ +&&+*@#   *@&=#@#   =#@@*   *@#+&&+   #@@*@&    *&@#   *@&+ *@#+&&* #@*    *&@#=  +@&+#&+ \00000a&@@&  #@@*  +@@@ #@@@#@@@= &@@@#@@& +@@##@@# #@@##@@&  #@@#@@@  @@&#@@# *@@+ *@@##@@@*@@@= @@&#@@& +@@&#@@#\00000a+@@@= *@@&   &@*  &@@  &@&  @@# =@@#=@@  &#  *@@= @@&  #@@ *@@# @@+ ##  +@@= +@@= &@& #@@  &@* *&  =@@*  # \00000a &@@& #@&#   &&   &@&  =@&  @@#  *@& @@##=   *@@  @@#  #@&  #@& @@##+   *@@= +@@= @@# #@@  &@&#*    @@+    \00000a  &@@@@*   =##   #@@@#+##  &@@&*+&# =@@@*+*  #@@* @@&  &@@* +@& @@@#++= *@@* *@@* @@& #@@+ @@@&*++ +@@&+   \00000a   *&@@@@@@#     +@@@@@*   +@@@@@+   +#&@@*  *@@= #@#  #@@# +@+ +*&@@#  *@@+ *@@+ &@# +@&= =*&@@&   +&@*   \00000a      =++=        &@&==     @@#+         =               =  &&      =                          =           \00000a                  @@&      +@@#                            #&                                              \00000a                 &*=       &*=                            =*                                               "}
+.bzk-nm.n17::after{content:"                                                       :  -             :                                  \00000a                                                                                                           \00000a                      :         :                                                                          \00000a                -       -                 -                  -  -    -              -   -  :               \00000a                -         -        -                          --                                  :        \00000a                      -                -                              :                  :       -      - :\00000a     :    -                         -           -                                                  -       \00000a :                       :                 -         --    :   -                     -                     \00000a            -             :         :                 -                          -                         \00000a     :                          -       :     ::   -    :                 -    -   -   -              -    \00000a                 -                                           -                                             \00000a                    :     -                                 -                                              "}
+.bzk-nm.n18{--nmk:4.3210}
+.bzk-nm.n18::before{content:"  &&&&######=    *=     *= \00000a &@@@@@@@@@#  =&@@   +&@@  \00000a +==+****&@=   @@@   =@@@  \00000a        &@@+   @@@    @@@  \00000a       =@@@*   @@@    @@@  \00000a        @@@#   @@@    @@@  \00000a        &@@&   @@@    @@@  \00000a+*      *@@&   @@@    @@@  \00000a#@@*    +@@*   @@@   =@@@  \00000a&@@@@&*+&&+   *@@@*  #@@@* \00000a *&@@@@@+     #@@@@+ &@@@@+\00000a    +##         ##    =##  "}
+.bzk-nm.n18::after{content:" -              -      -   \00000a                  -      - \00000a-             -            \00000a       -      :      -     \00000a                     -     \00000a              :      -     \00000a              :      -     \00000a              :      -     \00000a    :         -            \00000a                   :      :\00000a:            -      -      \00000a       -       -  -      - "}
+.bzk-nm.n19{--nmk:2.5926}
+.bzk-nm.n19::before{content:"     =*&&=+*                                 \00000a   *@#@@@&@@#                                \00000a +@@+ #@@*&@@@+                              \00000a#@@&  #@@= +@@@@ +@#+&&+    #@&*=   =@&+ +@&+\00000a&@@&  #@@*  +@@@ *@@##@@* #@&*&@@*  =@@# +@@*\00000a+@@@= #@@&   &@* +@@+ =#  @@= =@@    @@+ =@@ \00000a &@@& #@&#   &&  +@@=     @@= =@@    @@= *@+ \00000a  &@@@@+   =##   *@@&=    @@#=#@@+  =@@  &#  \00000a   *&@@@@@@#      *@@=    #@@# &@@= +&@&#&   \00000a      =++=                 ##  =@#     #&    \00000a                          &@@@@&=   =*@&     \00000a                           =+**     *&*      "}
+.bzk-nm.n19::after{content:"                                             \00000a                                             \00000a                                             \00000a                -          -                 \00000a                         :                   \00000a                                 -  -       :\00000a     :    :                      -  -        \00000a :                                     -     \00000a            -            :                   \00000a     :              -        -           :   \00000a                         -                   \00000a                         :-        :         "}
+.bzk-nm.n20{--nmk:2.9915}
+.bzk-nm.n20::before{content:"       =*#&# =+         +#=            \00000a     *@@@@@&#@@*      *@@@     *&@#    \00000a   #@@+ @@@@@@@@&     +@@@     #@@@&   \00000a +@@@+  @@@# #@@@@#=  =@@@      #@@@#  \00000a#@@@&   @@@&  =@@@@@+ =@@@    =*&&@@@+ \00000a&@@@&   &@@@    @@@@= =@@&  =@@@= &@@@ \00000a+@@@@   &@@@=   *@@&  =@@&  =@@&   @@@+\00000a &@@@#  &@@@#   =@@+  +@@&  =@@&   #@@#\00000a =@@@@* @@&*=   *@*   +@@&  =@@@   *@@@\00000a  +@@@@@@+     #@+    &@@@*  @@@&*=*@# \00000a   =&@@@@@&#&&@*     =&@@@@+ +&@@@@&   \00000a      *#&&&&#+         =##      +##    "}
+.bzk-nm.n20::after{content:"                                 -     \00000a    -                         -        \00000a  :    -         -            :        \00000a            -                          \00000a                                       \00000a               -                       \00000a     -                            -    \00000a                                       \00000a                                       \00000a              -            --         -\00000a                :                   -  \00000a     -                    :            "}
+.bzk-nm.n21{--nmk:1.9126}
+.bzk-nm.n21::before{content:"       *&&*          =*#                                     \00000a    =#@@@@@@@#*=    &@@*                                     \00000a   #@@@@&+#@@@@*    @@@+                                     \00000a +@@=#@@& =&@@      &@@+       =           +=          +     \00000a*@@* #@@&#@@@@@+    &@@+     *@@@&*      +&@@@@&*    *@@@@&&=\00000a@@@* #@@& +#@@@@&   &@@+   *@@#&@@@@*   #&+*#&@+   =&#+*#@&= \00000a&@@& &@@@    #@@@&  &@@+  *@@@  +@@@   &@@  *@@=  =@@&  #@@  \00000a+@@@&@&+      @@&   &@@+  +@@&  =@@@   &@@@#+&@&   @@@&#+@@# \00000a *@@@@#       @&    @@@+  +@@&  =@@@    &@*   &@#  +@&=  =@@=\00000a  +@@@@@&*++*&*    +@@@&= +@@@= +@@@=  *@&*=  #&=  #@&*= =@# \00000a    *&@@@@@@*      #@@@@# *@@@@&#@@@# =#&@@@@@+   +#&@@@@&=  \00000a       *&#=          *&+    *&*   #+      =*#         =##    "}
+.bzk-nm.n21::after{content:"      -    -                                                 \00000a                :  -                                         \00000a  -                                                          \00000a              -                                       : -    \00000a                            :      -                         \00000a         -       :        :            :                     \00000a            :                         :   -            -     \00000a        :        -                                -          \00000a       -        :                      -     -               \00000a                                            --          -   -\00000a             :           :                                   \00000a      -                    -   : -           :               "}
+.bzk-nm.n22{--nmk:1.4957}
+.bzk-nm.n22::before{content:"  +#&+ +&#   #&*                          *#      +*=             *&      =*= \00000a+@@@  &@@@@&@@@@@&*                      @@&      &@#            @@&      #@#=\00000a*@@@&&+ *@@&  *@@&                       @@#      *              &@&      *   \00000a &@@@+  +@@&  =@@*   &&#  &@#    *@@&#*  @@&*@#   #@#    *@@&#*  &@&*@#   #@# \00000a  @@@@  +@@#  &@@+  +@@& =@@&   &*+*@#   @@&@@@&  &@@   &*+*@&   &@&&@@&  &@@ \00000a  *@@#  *@@#  &@@+   @@#  @@#  @@&=#@&   @@# &@@* &@@  @@&=#@&   &@# &@@* #@@ \00000a  #@*   #@@#  &@@=   @@#  @@#  *@@* #@*  @@#  @@# &@&  +@@* #@#  @@#  &@& &@@ \00000a=&@@&*= @@@@  &@@&   @@# *@@&  =@*=  @# =@@&  #@# &@@  =@#=  @#  @@&= *@# &@@ \00000a=*&@@&  #@@#  +@@&  +@@@#*@@&  #&@@@&   *@@@# #@+ @@@+ *&@@@&=  *@@@# *@+ &@@+\00000a    *     =     *     *    *      =*      *+  &&   +      =*      *+  &&   +  \00000a                                             *@                      *@       \00000a                                            +&                      +&=       "}
+.bzk-nm.n22::after{content:"          - -   -                        -                       -            \00000a    --                                  -            -          -             \00000a             -                                     -                       -  \00000a                    -    -                           -                       -\00000a :                             -      :          -     -      :          :   :\00000a                    :                       :                                 \00000a                    -                                                         \00000a       :    -     - -   -           -       -        -      :   -            -\00000a      ::                     --      -           -    -              :   :    \00000a   - -   -     -     - -  :                         -                       - \00000a                                               -                       -      \00000a                                              -                               "}
+.bzk-nm.n23{--nmk:1.8817}
+.bzk-nm.n23::before{content:" *@&&&####         *                  +#                      \00000a=@&&@@@@@*       #@@               =&@@*               +&@#   \00000a      =#@+       *@@                *@@=                &@@#  \00000a      #@@*    #@*#@@=##     =#&*=   *@@*&&=     #&*     *@@@* \00000a      +@@&  +@#&@@@@&@@&  =&@#@@@&  *@@#@@@= +&@&@@&  &@# &@@ \00000a       @@& +@#  =#@@ #@@# &@&  @@#  *@@  &@& #@@ =@@#=@@= =@@#\00000a#&=    @@& #@&   *@@  &@@ &@&  @@#  *@@  =@@ #@@  *@@ @@=  &@&\00000a&@@&*= @#  +@@&++&@@= +@@ &@&  @@&  #@@* +@= &@@+ *&  @@&+ &@*\00000a=*&@@@&=    *@@@#&@@&==@# &@@&#&@@+ #&@@@&   #@@@@#   *&@@@*  \00000a    ++        *   +*  *@   =*=  *      **      =*+       ++   \00000a                     =@+                                      \00000a                     &+                                       "}
+.bzk-nm.n23::after{content:"          -       - -                   -                :    \00000a                                                              \00000a                                                       :      \00000a             :         :                       -       -      \00000a                        :         -                  -       -\00000a-     :                                -:                     \00000a                                       -             -        \00000a      -  -                              -        -  --        \00000a                                          - -                 \00000a   -         - -        -        -    -                 -     \00000a                                                              \00000a                    -                                         "}
 .bzk-bar{position:absolute;left:50%;bottom:var(--bbot);z-index:10;width:min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad)));aspect-ratio:var(--bar);height:auto;transform:translateX(-50%)}
 .bzk-bp{position:absolute;inset:0;display:none;background-size:100% 100%;background-repeat:no-repeat}
 .bzk-hit{position:absolute;inset:0}
@@ -109,6 +119,8 @@
 .bzk-hit a:focus-visible::before{content:"";position:absolute;inset:-6px;background-image:linear-gradient(var(--tint),var(--tint)),linear-gradient(var(--tint),var(--tint)),linear-gradient(var(--tint),var(--tint)),linear-gradient(var(--tint),var(--tint));background-size:5px 5px;background-repeat:no-repeat;background-position:left top,right top,left bottom,right bottom}
 .bzk-nav{display:contents}
 .bzk-nav.bzk-fo{visibility:hidden}
+.bzk-ct{position:absolute;inset:0;pointer-events:none}
+.bzk-ct::before,.bzk-ct::after{position:absolute;display:block;background:#161818;color:var(--dim);font-family:var(--mono);font-weight:500;white-space:pre;overflow:hidden;text-transform:uppercase;letter-spacing:0}
 #my-overlay{--bar:1120 / 130;--bw0:1120px;--bh0:130px}
 .bzk-hit .k1{left:17.5000%;top:50.0000%;width:10.0000%;height:20.0000%;;--nm:"HATCHERY"}
 .bzk-hit .k1 > i::before{width:1000.0000%;height:500.0000%;left:-175.0000%;top:-250.0000%}
@@ -138,84 +150,282 @@
 .bzk-hit .bzk-pv > i::before{width:8000.0000%;height:500.0000%;left:-100.0000%;top:-50.0000%}
 .bzk-hit .bzk-nx{left:97.5000%;top:10.0000%;width:1.2500%;height:20.0000%;;--nm:"Next"}
 .bzk-hit .bzk-nx > i::before{width:8000.0000%;height:500.0000%;left:-7800.0000%;top:-50.0000%}
-@media (max-width:620px){#my-overlay{--bar:399 / 130;--bw0:399px;--bh0:130px}.bzk-hit .k1{left:5.2632%;top:50.0000%;width:28.0702%;height:20.0000%;;--nm:"HATCHERY"}.bzk-hit .k1 > i::before{width:356.2500%;height:500.0000%;left:-18.7500%;top:-250.0000%}.bzk-hit .k2{left:35.0877%;top:50.0000%;width:31.5789%;height:20.0000%;;--nm:"INVENTORY"}.bzk-hit .k2 > i::before{width:316.6667%;height:500.0000%;left:-111.1111%;top:-250.0000%}.bzk-hit .k3{left:68.4211%;top:50.0000%;width:24.5614%;height:20.0000%;;--nm:"EXPLORE"}.bzk-hit .k3 > i::before{width:407.1429%;height:500.0000%;left:-278.5714%;top:-250.0000%}.bzk-hit .k4{left:12.2807%;top:70.0000%;width:17.5439%;height:20.0000%;;--nm:"SHOPS"}.bzk-hit .k4 > i::before{width:570.0000%;height:500.0000%;left:-70.0000%;top:-350.0000%}.bzk-hit .k5{left:31.5789%;top:70.0000%;width:28.0702%;height:20.0000%;;--nm:"MERCHANT"}.bzk-hit .k5 > i::before{width:356.2500%;height:500.0000%;left:-112.5000%;top:-350.0000%}.bzk-hit .k6{left:61.4035%;top:70.0000%;width:24.5614%;height:20.0000%;;--nm:"RANCHER"}.bzk-hit .k6 > i::before{width:407.1429%;height:500.0000%;left:-250.0000%;top:-350.0000%}.bzk-hit .x1{left:10.5263%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"1"}.bzk-hit .x1 > i::before{width:814.2857%;height:500.0000%;left:-85.7143%;top:-50.0000%}.bzk-hit .x2{left:22.8070%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"2"}.bzk-hit .x2 > i::before{width:814.2857%;height:500.0000%;left:-185.7143%;top:-50.0000%}.bzk-hit .x3{left:35.0877%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"3"}.bzk-hit .x3 > i::before{width:814.2857%;height:500.0000%;left:-285.7143%;top:-50.0000%}.bzk-hit .x4{left:47.3684%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"4"}.bzk-hit .x4 > i::before{width:814.2857%;height:500.0000%;left:-385.7143%;top:-50.0000%}.bzk-hit .x5{left:59.6491%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"5"}.bzk-hit .x5 > i::before{width:814.2857%;height:500.0000%;left:-485.7143%;top:-50.0000%}.bzk-hit .x6{left:71.9298%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"6"}.bzk-hit .x6 > i::before{width:814.2857%;height:500.0000%;left:-585.7143%;top:-50.0000%}.bzk-hit .bzk-pv{left:3.5088%;top:10.0000%;width:3.5088%;height:20.0000%;;--nm:"Previous"}.bzk-hit .bzk-pv > i::before{width:2850.0000%;height:500.0000%;left:-100.0000%;top:-50.0000%}.bzk-hit .bzk-nx{left:92.9825%;top:10.0000%;width:3.5088%;height:20.0000%;;--nm:"Next"}.bzk-hit .bzk-nx > i::before{width:2850.0000%;height:500.0000%;left:-2650.0000%;top:-50.0000%}}
+.bzk-ct::before{content:var(--ctn," ");left:1.2500%;top:30.0000%;width:17.5000%;height:20.0000%;font-size:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.020833);line-height:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.023214)}
+.bzk-ct::after{content:var(--ctc," ");left:90.0000%;top:30.0000%;width:8.7500%;height:20.0000%;font-size:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.020833);line-height:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.023214)}
+@media (max-width:620px){#my-overlay{--bar:399 / 130;--bw0:399px;--bh0:130px}.bzk-hit .k1{left:5.2632%;top:50.0000%;width:28.0702%;height:20.0000%;;--nm:"HATCHERY"}.bzk-hit .k1 > i::before{width:356.2500%;height:500.0000%;left:-18.7500%;top:-250.0000%}.bzk-hit .k2{left:35.0877%;top:50.0000%;width:31.5789%;height:20.0000%;;--nm:"INVENTORY"}.bzk-hit .k2 > i::before{width:316.6667%;height:500.0000%;left:-111.1111%;top:-250.0000%}.bzk-hit .k3{left:68.4211%;top:50.0000%;width:24.5614%;height:20.0000%;;--nm:"EXPLORE"}.bzk-hit .k3 > i::before{width:407.1429%;height:500.0000%;left:-278.5714%;top:-250.0000%}.bzk-hit .k4{left:12.2807%;top:70.0000%;width:17.5439%;height:20.0000%;;--nm:"SHOPS"}.bzk-hit .k4 > i::before{width:570.0000%;height:500.0000%;left:-70.0000%;top:-350.0000%}.bzk-hit .k5{left:31.5789%;top:70.0000%;width:28.0702%;height:20.0000%;;--nm:"MERCHANT"}.bzk-hit .k5 > i::before{width:356.2500%;height:500.0000%;left:-112.5000%;top:-350.0000%}.bzk-hit .k6{left:61.4035%;top:70.0000%;width:24.5614%;height:20.0000%;;--nm:"RANCHER"}.bzk-hit .k6 > i::before{width:407.1429%;height:500.0000%;left:-250.0000%;top:-350.0000%}.bzk-hit .x1{left:10.5263%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"1"}.bzk-hit .x1 > i::before{width:814.2857%;height:500.0000%;left:-85.7143%;top:-50.0000%}.bzk-hit .x2{left:22.8070%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"2"}.bzk-hit .x2 > i::before{width:814.2857%;height:500.0000%;left:-185.7143%;top:-50.0000%}.bzk-hit .x3{left:35.0877%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"3"}.bzk-hit .x3 > i::before{width:814.2857%;height:500.0000%;left:-285.7143%;top:-50.0000%}.bzk-hit .x4{left:47.3684%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"4"}.bzk-hit .x4 > i::before{width:814.2857%;height:500.0000%;left:-385.7143%;top:-50.0000%}.bzk-hit .x5{left:59.6491%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"5"}.bzk-hit .x5 > i::before{width:814.2857%;height:500.0000%;left:-485.7143%;top:-50.0000%}.bzk-hit .x6{left:71.9298%;top:10.0000%;width:12.2807%;height:20.0000%;;--nm:"6"}.bzk-hit .x6 > i::before{width:814.2857%;height:500.0000%;left:-585.7143%;top:-50.0000%}.bzk-hit .bzk-pv{left:3.5088%;top:10.0000%;width:3.5088%;height:20.0000%;;--nm:"Previous"}.bzk-hit .bzk-pv > i::before{width:2850.0000%;height:500.0000%;left:-100.0000%;top:-50.0000%}.bzk-hit .bzk-nx{left:92.9825%;top:10.0000%;width:3.5088%;height:20.0000%;;--nm:"Next"}.bzk-hit .bzk-nx > i::before{width:2850.0000%;height:500.0000%;left:-2650.0000%;top:-50.0000%}.bzk-ct::before{content:var(--ctn," ");left:3.5088%;top:30.0000%;width:49.1228%;height:20.0000%;font-size:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.058480);line-height:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.065163)}.bzk-ct::after{content:var(--ctc," ");left:71.9298%;top:30.0000%;width:24.5614%;height:20.0000%;font-size:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.058480);line-height:calc(min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad))) * 0.065163)}}
 .bzk-pf{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;z-index:0;pointer-events:none;background-repeat:no-repeat;background-size:1px 1px}
-.bzk-pf::before{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-size:1px 1px;background-image:url(pix/7-ginger-effect-derp-baby.png),url(pix/30-black-effect-undead.png),url(pix/45-albino-effect-stardust.png),url(pix/71-albino-effect-derp.png),url(pix/33-rainbow-effect-cosmic.png),url(pix/37-albino-effect-frostlight.png)}
-.bzk-pet:nth-child(1){--pix:url(pix/7-ginger-effect-derp-baby.png)}
-.bzk-pet:nth-child(1) > u{background-image:url(reveal/7-ginger-effect-derp-baby-closed.webp)}
-.bzk-pet:nth-child(1) .bzk-sh{background-image:url(reveal/7-ginger-effect-derp-baby.webp)}
+.bzk-pf::before{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-size:1px 1px;background-image:url(pix/33-achromatic-adult.png),url(pix/33-albino-adult.png),url(pix/33-black-effect-cosmic.png),url(pix/33-black-adult.png),url(pix/30-achromatic-adult.png),url(pix/2-black-adult.png),url(pix/13-albino-adult.png),url(pix/39-black-adult.png),url(pix/39-achromatic-adult.png),url(pix/39-albino-adult.png),url(pix/4-sepia-effect-ageless-middle.png),url(pix/4-blonde-effect-derp.png),url(pix/53-black-adult.png),url(pix/53-albino-adult.png),url(pix/53-achromatic-effect-cosmic.png),url(pix/54-silver-effect-ageless-middle.png),url(pix/54-achromatic-adult.png),url(pix/57-albino-effect-stardust.png),url(pix/57-achromatic-effect-stardust.png),url(pix/45-albino-adult.png),url(pix/56-albino-adult.png),url(pix/41-albino-adult.png),url(pix/42-black-adult.png)}
+.bzk-pet:nth-child(1){--pix:url(pix/33-achromatic-adult.png)}
+.bzk-pet:nth-child(1) > u{background-image:url(reveal/33-achromatic-adult-closed.webp)}
+.bzk-pet:nth-child(1) .bzk-sh{background-image:url(reveal/33-achromatic-adult.webp)}
 .bzk-pet:nth-child(1){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
 .bzk-pet:nth-child(1) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
 .bzk-pet:nth-child(1) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
-.bzk-bp.n1{background-image:url(plates/b-L-ink-7-ginger-effect-derp-baby.webp)}
-@media (max-width:620px){.bzk-bp.n1{background-image:url(plates/b-P-ink-7-ginger-effect-derp-baby.webp)}}
-.bzk-pet:nth-child(2){--pix:url(pix/30-black-effect-undead.png)}
-.bzk-pet:nth-child(2) > u{background-image:url(reveal/30-black-effect-undead-closed.webp)}
-.bzk-pet:nth-child(2) .bzk-sh{background-image:url(reveal/30-black-effect-undead.webp)}
+.bzk-bp.n1{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n1{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(2){--pix:url(pix/33-albino-adult.png)}
+.bzk-pet:nth-child(2) > u{background-image:url(reveal/33-albino-adult-closed.webp)}
+.bzk-pet:nth-child(2) .bzk-sh{background-image:url(reveal/33-albino-adult.webp)}
 .bzk-pet:nth-child(2){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
 .bzk-pet:nth-child(2) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
 .bzk-pet:nth-child(2) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
-.bzk-bp.n2{background-image:url(plates/b-L-ink-30-black-effect-undead.webp)}
-@media (max-width:620px){.bzk-bp.n2{background-image:url(plates/b-P-ink-30-black-effect-undead.webp)}}
-.bzk-pet:nth-child(3){--pix:url(pix/45-albino-effect-stardust.png)}
-.bzk-pet:nth-child(3) > u{background-image:url(reveal/45-albino-effect-stardust-closed.webp)}
-.bzk-pet:nth-child(3) .bzk-sh{background-image:url(reveal/45-albino-effect-stardust.webp)}
+.bzk-bp.n2{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n2{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(3){--pix:url(pix/33-black-effect-cosmic.png)}
+.bzk-pet:nth-child(3) > u{background-image:url(reveal/33-black-effect-cosmic-closed.webp)}
+.bzk-pet:nth-child(3) .bzk-sh{background-image:url(reveal/33-black-effect-cosmic.webp)}
 .bzk-pet:nth-child(3){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
 .bzk-pet:nth-child(3) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
 .bzk-pet:nth-child(3) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
-.bzk-bp.n3{background-image:url(plates/b-L-ink-45-albino-effect-stardust.webp)}
-@media (max-width:620px){.bzk-bp.n3{background-image:url(plates/b-P-ink-45-albino-effect-stardust.webp)}}
-.bzk-pet:nth-child(4){--pix:url(pix/71-albino-effect-derp.png)}
-.bzk-pet:nth-child(4) > u{background-image:url(reveal/71-albino-effect-derp-closed.webp)}
-.bzk-pet:nth-child(4) .bzk-sh{background-image:url(reveal/71-albino-effect-derp.webp)}
+.bzk-bp.n3{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n3{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(4){--pix:url(pix/33-black-adult.png)}
+.bzk-pet:nth-child(4) > u{background-image:url(reveal/33-black-adult-closed.webp)}
+.bzk-pet:nth-child(4) .bzk-sh{background-image:url(reveal/33-black-adult.webp)}
 .bzk-pet:nth-child(4){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
 .bzk-pet:nth-child(4) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
 .bzk-pet:nth-child(4) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
-.bzk-bp.n4{background-image:url(plates/b-L-ink-71-albino-effect-derp.webp)}
-@media (max-width:620px){.bzk-bp.n4{background-image:url(plates/b-P-ink-71-albino-effect-derp.webp)}}
-.bzk-pet:nth-child(5){--pix:url(pix/33-rainbow-effect-cosmic.png)}
-.bzk-pet:nth-child(5) > u{background-image:url(reveal/33-rainbow-effect-cosmic-closed.webp)}
-.bzk-pet:nth-child(5) .bzk-sh{background-image:url(reveal/33-rainbow-effect-cosmic.webp)}
+.bzk-bp.n4{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n4{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(5){--pix:url(pix/30-achromatic-adult.png)}
+.bzk-pet:nth-child(5) > u{background-image:url(reveal/30-achromatic-adult-closed.webp)}
+.bzk-pet:nth-child(5) .bzk-sh{background-image:url(reveal/30-achromatic-adult.webp)}
 .bzk-pet:nth-child(5){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
 .bzk-pet:nth-child(5) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
 .bzk-pet:nth-child(5) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
 .bzk-bp.n5{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
 @media (max-width:620px){.bzk-bp.n5{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
-.bzk-pet:nth-child(6){--pix:url(pix/37-albino-effect-frostlight.png)}
-.bzk-pet:nth-child(6) > u{background-image:url(reveal/37-albino-effect-frostlight-closed.webp)}
-.bzk-pet:nth-child(6) .bzk-sh{background-image:url(reveal/37-albino-effect-frostlight.webp)}
+.bzk-pet:nth-child(6){--pix:url(pix/2-black-adult.png)}
+.bzk-pet:nth-child(6) > u{background-image:url(reveal/2-black-adult-closed.webp)}
+.bzk-pet:nth-child(6) .bzk-sh{background-image:url(reveal/2-black-adult.webp)}
 .bzk-pet:nth-child(6){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
 .bzk-pet:nth-child(6) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
 .bzk-pet:nth-child(6) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
-.bzk-bp.n6{background-image:url(plates/b-L-ink-37-albino-effect-frostlight.webp)}
-@media (max-width:620px){.bzk-bp.n6{background-image:url(plates/b-P-ink-37-albino-effect-frostlight.webp)}}
-.bzk-stage{--lit:url(plates/b-L-lit-7-ginger-effect-derp-baby.webp)}
-.bzk-pa.f1:target ~ .bzk-stage{--lit:url(plates/b-L-lit-7-ginger-effect-derp-baby.webp)}
-@media (max-width:620px){.bzk-pa.f1:target ~ .bzk-stage{--lit:url(plates/b-P-lit-7-ginger-effect-derp-baby.webp)}}
-.bzk-pa.f2:target ~ .bzk-stage{--lit:url(plates/b-L-lit-30-black-effect-undead.webp)}
-@media (max-width:620px){.bzk-pa.f2:target ~ .bzk-stage{--lit:url(plates/b-P-lit-30-black-effect-undead.webp)}}
-.bzk-pa.f3:target ~ .bzk-stage{--lit:url(plates/b-L-lit-45-albino-effect-stardust.webp)}
-@media (max-width:620px){.bzk-pa.f3:target ~ .bzk-stage{--lit:url(plates/b-P-lit-45-albino-effect-stardust.webp)}}
-.bzk-pa.f4:target ~ .bzk-stage{--lit:url(plates/b-L-lit-71-albino-effect-derp.webp)}
-@media (max-width:620px){.bzk-pa.f4:target ~ .bzk-stage{--lit:url(plates/b-P-lit-71-albino-effect-derp.webp)}}
+.bzk-bp.n6{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n6{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(7){--pix:url(pix/13-albino-adult.png)}
+.bzk-pet:nth-child(7) > u{background-image:url(reveal/13-albino-adult-closed.webp)}
+.bzk-pet:nth-child(7) .bzk-sh{background-image:url(reveal/13-albino-adult.webp)}
+.bzk-pet:nth-child(7){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(7) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(7) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n7{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n7{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(8){--pix:url(pix/39-black-adult.png)}
+.bzk-pet:nth-child(8) > u{background-image:url(reveal/39-black-adult-closed.webp)}
+.bzk-pet:nth-child(8) .bzk-sh{background-image:url(reveal/39-black-adult.webp)}
+.bzk-pet:nth-child(8){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(8) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(8) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n8{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n8{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(9){--pix:url(pix/39-achromatic-adult.png)}
+.bzk-pet:nth-child(9) > u{background-image:url(reveal/39-achromatic-adult-closed.webp)}
+.bzk-pet:nth-child(9) .bzk-sh{background-image:url(reveal/39-achromatic-adult.webp)}
+.bzk-pet:nth-child(9){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(9) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(9) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n9{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n9{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(10){--pix:url(pix/39-albino-adult.png)}
+.bzk-pet:nth-child(10) > u{background-image:url(reveal/39-albino-adult-closed.webp)}
+.bzk-pet:nth-child(10) .bzk-sh{background-image:url(reveal/39-albino-adult.webp)}
+.bzk-pet:nth-child(10){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(10) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(10) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n10{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n10{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(11){--pix:url(pix/4-sepia-effect-ageless-middle.png)}
+.bzk-pet:nth-child(11) > u{background-image:url(reveal/4-sepia-effect-ageless-middle-closed.webp)}
+.bzk-pet:nth-child(11) .bzk-sh{background-image:url(reveal/4-sepia-effect-ageless-middle.webp)}
+.bzk-pet:nth-child(11){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(11) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(11) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n11{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n11{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(12){--pix:url(pix/4-blonde-effect-derp.png)}
+.bzk-pet:nth-child(12) > u{background-image:url(reveal/4-blonde-effect-derp-closed.webp)}
+.bzk-pet:nth-child(12) .bzk-sh{background-image:url(reveal/4-blonde-effect-derp.webp)}
+.bzk-pet:nth-child(12){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(12) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(12) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n12{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n12{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(13){--pix:url(pix/53-black-adult.png)}
+.bzk-pet:nth-child(13) > u{background-image:url(reveal/53-black-adult-closed.webp)}
+.bzk-pet:nth-child(13) .bzk-sh{background-image:url(reveal/53-black-adult.webp)}
+.bzk-pet:nth-child(13){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(13) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(13) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n13{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n13{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(14){--pix:url(pix/53-albino-adult.png)}
+.bzk-pet:nth-child(14) > u{background-image:url(reveal/53-albino-adult-closed.webp)}
+.bzk-pet:nth-child(14) .bzk-sh{background-image:url(reveal/53-albino-adult.webp)}
+.bzk-pet:nth-child(14){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(14) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(14) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n14{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n14{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(15){--pix:url(pix/53-achromatic-effect-cosmic.png)}
+.bzk-pet:nth-child(15) > u{background-image:url(reveal/53-achromatic-effect-cosmic-closed.webp)}
+.bzk-pet:nth-child(15) .bzk-sh{background-image:url(reveal/53-achromatic-effect-cosmic.webp)}
+.bzk-pet:nth-child(15){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(15) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(15) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n15{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n15{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(16){--pix:url(pix/54-silver-effect-ageless-middle.png)}
+.bzk-pet:nth-child(16) > u{background-image:url(reveal/54-silver-effect-ageless-middle-closed.webp)}
+.bzk-pet:nth-child(16) .bzk-sh{background-image:url(reveal/54-silver-effect-ageless-middle.webp)}
+.bzk-pet:nth-child(16){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(16) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(16) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n16{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n16{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(17){--pix:url(pix/54-achromatic-adult.png)}
+.bzk-pet:nth-child(17) > u{background-image:url(reveal/54-achromatic-adult-closed.webp)}
+.bzk-pet:nth-child(17) .bzk-sh{background-image:url(reveal/54-achromatic-adult.webp)}
+.bzk-pet:nth-child(17){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(17) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(17) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n17{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n17{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(18){--pix:url(pix/57-albino-effect-stardust.png)}
+.bzk-pet:nth-child(18) > u{background-image:url(reveal/57-albino-effect-stardust-closed.webp)}
+.bzk-pet:nth-child(18) .bzk-sh{background-image:url(reveal/57-albino-effect-stardust.webp)}
+.bzk-pet:nth-child(18){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(18) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(18) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n18{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n18{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(19){--pix:url(pix/57-achromatic-effect-stardust.png)}
+.bzk-pet:nth-child(19) > u{background-image:url(reveal/57-achromatic-effect-stardust-closed.webp)}
+.bzk-pet:nth-child(19) .bzk-sh{background-image:url(reveal/57-achromatic-effect-stardust.webp)}
+.bzk-pet:nth-child(19){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(19) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(19) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n19{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n19{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(20){--pix:url(pix/45-albino-adult.png)}
+.bzk-pet:nth-child(20) > u{background-image:url(reveal/45-albino-adult-closed.webp)}
+.bzk-pet:nth-child(20) .bzk-sh{background-image:url(reveal/45-albino-adult.webp)}
+.bzk-pet:nth-child(20){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(20) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(20) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n20{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n20{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(21){--pix:url(pix/56-albino-adult.png)}
+.bzk-pet:nth-child(21) > u{background-image:url(reveal/56-albino-adult-closed.webp)}
+.bzk-pet:nth-child(21) .bzk-sh{background-image:url(reveal/56-albino-adult.webp)}
+.bzk-pet:nth-child(21){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(21) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(21) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n21{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n21{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(22){--pix:url(pix/41-albino-adult.png)}
+.bzk-pet:nth-child(22) > u{background-image:url(reveal/41-albino-adult-closed.webp)}
+.bzk-pet:nth-child(22) .bzk-sh{background-image:url(reveal/41-albino-adult.webp)}
+.bzk-pet:nth-child(22){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(22) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(22) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n22{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n22{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-pet:nth-child(23){--pix:url(pix/42-black-adult.png)}
+.bzk-pet:nth-child(23) > u{background-image:url(reveal/42-black-adult-closed.webp)}
+.bzk-pet:nth-child(23) .bzk-sh{background-image:url(reveal/42-black-adult.webp)}
+.bzk-pet:nth-child(23){--rc:8;--rr:2;--T:1.333s;--rxe:calc(var(--sz) * 7 * -1);--rye:calc(var(--sz) * 1 * -1)}
+.bzk-pet:nth-child(23) .bzk-sh{animation-duration:calc(var(--T) / 2);animation-timing-function:steps(8,jump-none);animation-iteration-count:2}
+.bzk-pet:nth-child(23) .bzk-sr{animation-duration:var(--T);animation-timing-function:steps(2,jump-none);animation-iteration-count:1}
+.bzk-bp.n23{background-image:url(plates/b-L-ink-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-bp.n23{background-image:url(plates/b-P-ink-33-rainbow-effect-cosmic.webp)}}
+.bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+.bzk-pa.f1:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f1:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f2:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f2:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f3:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f3:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f4:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f4:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
 .bzk-pa.f5:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
 @media (max-width:620px){.bzk-pa.f5:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
-.bzk-pa.f6:target ~ .bzk-stage{--lit:url(plates/b-L-lit-37-albino-effect-frostlight.webp)}
-@media (max-width:620px){.bzk-pa.f6:target ~ .bzk-stage{--lit:url(plates/b-P-lit-37-albino-effect-frostlight.webp)}}
-@media (max-width:620px){.bzk-stage{--lit:url(plates/b-P-lit-7-ginger-effect-derp-baby.webp)}}
+.bzk-pa.f6:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f6:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f7:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f7:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f8:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f8:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f9:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f9:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f10:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f10:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f11:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f11:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f12:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f12:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f13:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f13:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f14:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f14:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f15:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f15:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f16:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f16:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f17:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f17:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f18:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f18:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f19:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f19:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f20:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f20:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f21:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f21:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f22:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f22:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-pa.f23:target ~ .bzk-stage{--lit:url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
+@media (max-width:620px){.bzk-pa.f23:target ~ .bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+@media (max-width:620px){.bzk-stage{--lit:url(plates/b-P-lit-33-rainbow-effect-cosmic.webp)}}
+.bzk-stage{--ctn:"TRAGEDY 01";--ctc:"01 / 23"}
+.bzk-pa.f1:target ~ .bzk-stage{--ctn:"TRAGEDY 01";--ctc:"01 / 23"}
+.bzk-pa.f2:target ~ .bzk-stage{--ctn:"FABLE 02";--ctc:"02 / 23"}
+.bzk-pa.f3:target ~ .bzk-stage{--ctn:"CORPSE 03";--ctc:"03 / 23"}
+.bzk-pa.f4:target ~ .bzk-stage{--ctn:"TATTOO 04";--ctc:"04 / 23"}
+.bzk-pa.f5:target ~ .bzk-stage{--ctn:"TABOO 05";--ctc:"05 / 23"}
+.bzk-pa.f6:target ~ .bzk-stage{--ctn:"GUTS 06";--ctc:"06 / 23"}
+.bzk-pa.f7:target ~ .bzk-stage{--ctn:"GRIFFITH 07";--ctc:"07 / 23"}
+.bzk-pa.f8:target ~ .bzk-stage{--ctn:"FEMTO 08";--ctc:"08 / 23"}
+.bzk-pa.f9:target ~ .bzk-stage{--ctn:"PERVERSION 09";--ctc:"09 / 23"}
+.bzk-pa.f10:target ~ .bzk-stage{--ctn:"PRAYER 10";--ctc:"10 / 23"}
+.bzk-pa.f11:target ~ .bzk-stage{--ctn:"DIRT 11";--ctc:"11 / 23"}
+.bzk-pa.f12:target ~ .bzk-stage{--ctn:"CHRIST 12";--ctc:"12 / 23"}
+.bzk-pa.f13:target ~ .bzk-stage{--ctn:"ARBOK 13";--ctc:"13 / 23"}
+.bzk-pa.f14:target ~ .bzk-stage{--ctn:"COBRA 14";--ctc:"14 / 23"}
+.bzk-pa.f15:target ~ .bzk-stage{--ctn:"BANE 15";--ctc:"15 / 23"}
+.bzk-pa.f16:target ~ .bzk-stage{--ctn:"INFINITY 16";--ctc:"16 / 23"}
+.bzk-pa.f17:target ~ .bzk-stage{--ctn:"OPPENHEIMER 17";--ctc:"17 / 23"}
+.bzk-pa.f18:target ~ .bzk-stage{--ctn:"ILL 18";--ctc:"18 / 23"}
+.bzk-pa.f19:target ~ .bzk-stage{--ctn:"ORGY 19";--ctc:"19 / 23"}
+.bzk-pa.f20:target ~ .bzk-stage{--ctn:"OLD 20";--ctc:"20 / 23"}
+.bzk-pa.f21:target ~ .bzk-stage{--ctn:"GLASS 21";--ctc:"21 / 23"}
+.bzk-pa.f22:target ~ .bzk-stage{--ctn:"MUSHISHI 22";--ctc:"22 / 23"}
+.bzk-pa.f23:target ~ .bzk-stage{--ctn:"ICHABOD 23";--ctc:"23 / 23"}
 .bzk-fo{visibility:hidden;--run:none}
 .bzk-stage .bzk-pet:nth-child(1){display:block;--x:0px;--s:var(--fs)}
 .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
 .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
-.bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
-.bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-stage .bzk-pet:nth-child(1){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-stage .bzk-pet:nth-child(1) > img{opacity:0}
 .bzk-stage .bzk-pet:nth-child(1) .bzk-win{display:block}
 .bzk-stage .n1{visibility:visible;--run:bzk-type}
 .bzk-stage .bzk-bp.n1{display:block}
-.bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-stage .bzk-pf{background-image:url(reveal/42-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/33-albino-adult.webp)}
 .bzk-pa:target ~ .bzk-stage .bzk-pet{display:none;--flt:var(--tf);--hon:none;--rvx:none;--rvy:none}
 .bzk-pa:target ~ .bzk-stage .bzk-win{display:none}
 .bzk-pa:target ~ .bzk-stage .bzk-fo{visibility:hidden;--run:none}
@@ -224,75 +434,325 @@
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:0px;--s:var(--fs)}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
-.bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
-.bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(1){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(1) > img{opacity:0}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(1) .bzk-win{display:block}
 .bzk-pa.f1:target ~ .bzk-stage .n1{visibility:visible;--run:bzk-type}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-bp.n1{display:block}
-.bzk-pa.f1:target ~ .bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-pa.f1:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-pa.f1:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f1:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/42-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/33-albino-adult.webp)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:0px;--s:var(--fs)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
-.bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(2){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(2) > img{opacity:0}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(2) .bzk-win{display:block}
 .bzk-pa.f2:target ~ .bzk-stage .n2{visibility:visible;--run:bzk-type}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-bp.n2{display:block}
-.bzk-pa.f2:target ~ .bzk-stage{--trot:220.9;--tsat:1.86;--mk:bzk-m-void;--ck:bzk-c-void;--gk:bzk-g-void}
-.bzk-pa.f2:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp)}
+.bzk-pa.f2:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f2:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-achromatic-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/33-black-effect-cosmic.webp)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:0px;--s:var(--fs)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(3){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(3) > img{opacity:0}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(3) .bzk-win{display:block}
 .bzk-pa.f3:target ~ .bzk-stage .n3{visibility:visible;--run:bzk-type}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-bp.n3{display:block}
-.bzk-pa.f3:target ~ .bzk-stage{--trot:267.6;--tsat:1.86;--mk:bzk-m-geode;--ck:bzk-c-geode;--gk:bzk-g-geode}
-.bzk-pa.f3:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp)}
+.bzk-pa.f3:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f3:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/33-black-adult.webp)}
+.bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:0px;--s:var(--fs)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(4){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(4) > img{opacity:0}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(4) .bzk-win{display:block}
 .bzk-pa.f4:target ~ .bzk-stage .n4{visibility:visible;--run:bzk-type}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-bp.n4{display:block}
-.bzk-pa.f4:target ~ .bzk-stage{--trot:65.7;--tsat:1.86;--mk:bzk-m-garden;--ck:bzk-c-garden;--gk:bzk-g-garden}
-.bzk-pa.f4:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp)}
-.bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f4:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f4:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-black-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/30-achromatic-adult.webp)}
+.bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:0px;--s:var(--fs)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(5){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(5) > img{opacity:0}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(5) .bzk-win{display:block}
 .bzk-pa.f5:target ~ .bzk-stage .n5{visibility:visible;--run:bzk-type}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-bp.n5{display:block}
-.bzk-pa.f5:target ~ .bzk-stage{--trot:-6.3;--tsat:1.86;--mk:bzk-m-cathedral;--ck:bzk-c-cathedral;--gk:bzk-g-cathedral}
-.bzk-pa.f5:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp)}
-.bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
-.bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f5:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f5:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/2-black-adult.webp)}
+.bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(6){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(6) > img{opacity:0}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(6) .bzk-win{display:block}
 .bzk-pa.f6:target ~ .bzk-stage .n6{visibility:visible;--run:bzk-type}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-bp.n6{display:block}
-.bzk-pa.f6:target ~ .bzk-stage{--trot:141.5;--tsat:1.86;--mk:bzk-m-water;--ck:bzk-c-water;--gk:bzk-g-water}
-.bzk-pa.f6:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp)}
+.bzk-pa.f6:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f6:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-achromatic-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/13-albino-adult.webp)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(7){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(7) > img{opacity:0}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(7) .bzk-win{display:block}
+.bzk-pa.f7:target ~ .bzk-stage .n7{visibility:visible;--run:bzk-type}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-bp.n7{display:block}
+.bzk-pa.f7:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/2-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/39-black-adult.webp)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(8){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(8) > img{opacity:0}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(8) .bzk-win{display:block}
+.bzk-pa.f8:target ~ .bzk-stage .n8{visibility:visible;--run:bzk-type}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-bp.n8{display:block}
+.bzk-pa.f8:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/13-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/39-achromatic-adult.webp)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(9){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(9) > img{opacity:0}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(9) .bzk-win{display:block}
+.bzk-pa.f9:target ~ .bzk-stage .n9{visibility:visible;--run:bzk-type}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-bp.n9{display:block}
+.bzk-pa.f9:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/39-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/39-albino-adult.webp)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(10){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(10) > img{opacity:0}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(10) .bzk-win{display:block}
+.bzk-pa.f10:target ~ .bzk-stage .n10{visibility:visible;--run:bzk-type}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-bp.n10{display:block}
+.bzk-pa.f10:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/39-achromatic-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/4-sepia-effect-ageless-middle.webp)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(11){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(11) > img{opacity:0}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(11) .bzk-win{display:block}
+.bzk-pa.f11:target ~ .bzk-stage .n11{visibility:visible;--run:bzk-type}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-bp.n11{display:block}
+.bzk-pa.f11:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/39-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/4-blonde-effect-derp.webp)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(12){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(12) > img{opacity:0}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(12) .bzk-win{display:block}
+.bzk-pa.f12:target ~ .bzk-stage .n12{visibility:visible;--run:bzk-type}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-bp.n12{display:block}
+.bzk-pa.f12:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/4-sepia-effect-ageless-middle.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/53-black-adult.webp)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(13){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(13) > img{opacity:0}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(13) .bzk-win{display:block}
+.bzk-pa.f13:target ~ .bzk-stage .n13{visibility:visible;--run:bzk-type}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-bp.n13{display:block}
+.bzk-pa.f13:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/4-blonde-effect-derp.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/53-albino-adult.webp)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(14){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(14) > img{opacity:0}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(14) .bzk-win{display:block}
+.bzk-pa.f14:target ~ .bzk-stage .n14{visibility:visible;--run:bzk-type}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-bp.n14{display:block}
+.bzk-pa.f14:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/53-black-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/53-achromatic-effect-cosmic.webp)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(15){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(15) > img{opacity:0}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(15) .bzk-win{display:block}
+.bzk-pa.f15:target ~ .bzk-stage .n15{visibility:visible;--run:bzk-type}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-bp.n15{display:block}
+.bzk-pa.f15:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/53-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/54-silver-effect-ageless-middle.webp)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(16){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(16) > img{opacity:0}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(16) .bzk-win{display:block}
+.bzk-pa.f16:target ~ .bzk-stage .n16{visibility:visible;--run:bzk-type}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-bp.n16{display:block}
+.bzk-pa.f16:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/53-achromatic-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/54-achromatic-adult.webp)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(17){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(17) > img{opacity:0}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(17) .bzk-win{display:block}
+.bzk-pa.f17:target ~ .bzk-stage .n17{visibility:visible;--run:bzk-type}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-bp.n17{display:block}
+.bzk-pa.f17:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/54-silver-effect-ageless-middle.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/57-albino-effect-stardust.webp)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(18){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(18) > img{opacity:0}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(18) .bzk-win{display:block}
+.bzk-pa.f18:target ~ .bzk-stage .n18{visibility:visible;--run:bzk-type}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-bp.n18{display:block}
+.bzk-pa.f18:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/54-achromatic-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/57-achromatic-effect-stardust.webp)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(19){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(19) > img{opacity:0}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(19) .bzk-win{display:block}
+.bzk-pa.f19:target ~ .bzk-stage .n19{visibility:visible;--run:bzk-type}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-bp.n19{display:block}
+.bzk-pa.f19:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/57-albino-effect-stardust.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/45-albino-adult.webp)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(17){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(20){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(20) > img{opacity:0}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(20) .bzk-win{display:block}
+.bzk-pa.f20:target ~ .bzk-stage .n20{visibility:visible;--run:bzk-type}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-bp.n20{display:block}
+.bzk-pa.f20:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/57-achromatic-effect-stardust.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/56-albino-adult.webp)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(18){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(21){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(21) > img{opacity:0}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pet:nth-child(21) .bzk-win{display:block}
+.bzk-pa.f21:target ~ .bzk-stage .n21{visibility:visible;--run:bzk-type}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-bp.n21{display:block}
+.bzk-pa.f21:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f21:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/41-albino-adult.webp)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(19){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(22){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(22) > img{opacity:0}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pet:nth-child(22) .bzk-win{display:block}
+.bzk-pa.f22:target ~ .bzk-stage .n22{visibility:visible;--run:bzk-type}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-bp.n22{display:block}
+.bzk-pa.f22:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f22:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/56-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/42-black-adult.webp)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(20){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(21){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(22){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(23){display:block;--x:0px;--s:var(--fs)}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(23){--flt:none;--pixd:none;--hon:bzk-hand;--rvx:bzk-rvx;--rvy:bzk-rvy}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(23) > img{opacity:0}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pet:nth-child(23) .bzk-win{display:block}
+.bzk-pa.f23:target ~ .bzk-stage .n23{visibility:visible;--run:bzk-type}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-bp.n23{display:block}
+.bzk-pa.f23:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f23:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/41-albino-adult.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/33-achromatic-adult.webp)}
 .bzk-stage .bzk-pet{--rvd:var(--boot)}
 .bzk-pa:target ~ .bzk-stage .bzk-pet{--rvd:0s}
 @media (max-height:800px) and (min-width:621px){#my-overlay{--cy:39%}}

@@ -1,5 +1,89 @@
 {
  "keys": {
+  "13-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "13-albino-adult-closed.webp",
+   "closed_bytes": 7846,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "13-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 3.9,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "13-albino-adult.webp",
+   "sheet_bytes": 61406,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/13/albino/adult.png"
+  },
+  "2-black-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "2-black-adult-closed.webp",
+   "closed_bytes": 8536,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "2-black-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.4,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "2-black-adult.webp",
+   "sheet_bytes": 49994,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/2/black/adult.png"
+  },
+  "30-achromatic-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "30-achromatic-adult-closed.webp",
+   "closed_bytes": 12486,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "30-achromatic-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 6.7,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "30-achromatic-adult.webp",
+   "sheet_bytes": 69988,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/30/achromatic/adult.png"
+  },
   "30-black-effect-undead": {
    "cell_cols": 29,
    "cell_px": [
@@ -27,6 +111,118 @@
     400
    ],
    "source": "https://media.rescreatu.com/pets/30/black/effect-undead.png"
+  },
+  "33-achromatic-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "33-achromatic-adult-closed.webp",
+   "closed_bytes": 11536,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "33-achromatic-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.3,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "33-achromatic-adult.webp",
+   "sheet_bytes": 71648,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/33/achromatic/adult.png"
+  },
+  "33-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "33-albino-adult-closed.webp",
+   "closed_bytes": 8836,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "33-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.7,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "33-albino-adult.webp",
+   "sheet_bytes": 77892,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/33/albino/adult.png"
+  },
+  "33-black-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "33-black-adult-closed.webp",
+   "closed_bytes": 12454,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "33-black-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 7.3,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "33-black-adult.webp",
+   "sheet_bytes": 72290,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/33/black/adult.png"
+  },
+  "33-black-effect-cosmic": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "33-black-effect-cosmic-closed.webp",
+   "closed_bytes": 15956,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "33-black-effect-cosmic",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.1,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "33-black-effect-cosmic.webp",
+   "sheet_bytes": 107392,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/33/black/effect-cosmic.png"
   },
   "33-rainbow-effect-cosmic": {
    "cell_cols": 29,
@@ -84,6 +280,230 @@
    ],
    "source": "https://media.rescreatu.com/pets/37/albino/effect-frostlight.png"
   },
+  "39-achromatic-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "39-achromatic-adult-closed.webp",
+   "closed_bytes": 12654,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "39-achromatic-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 7.2,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "39-achromatic-adult.webp",
+   "sheet_bytes": 76860,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/39/achromatic/adult.png"
+  },
+  "39-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "39-albino-adult-closed.webp",
+   "closed_bytes": 8724,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "39-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.5,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "39-albino-adult.webp",
+   "sheet_bytes": 75668,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/39/albino/adult.png"
+  },
+  "39-black-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "39-black-adult-closed.webp",
+   "closed_bytes": 12974,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "39-black-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.6,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "39-black-adult.webp",
+   "sheet_bytes": 61756,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/39/black/adult.png"
+  },
+  "4-blonde-effect-derp": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "4-blonde-effect-derp-closed.webp",
+   "closed_bytes": 10900,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "4-blonde-effect-derp",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 3.7,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "4-blonde-effect-derp.webp",
+   "sheet_bytes": 72400,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/4/blonde/effect-derp.png"
+  },
+  "4-sepia-effect-ageless-middle": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "4-sepia-effect-ageless-middle-closed.webp",
+   "closed_bytes": 9834,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "4-sepia-effect-ageless-middle",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.3,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "4-sepia-effect-ageless-middle.webp",
+   "sheet_bytes": 52400,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/4/sepia/effect-ageless-middle.png"
+  },
+  "41-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "41-albino-adult-closed.webp",
+   "closed_bytes": 7088,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "41-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 3.5,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "41-albino-adult.webp",
+   "sheet_bytes": 54500,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/41/albino/adult.png"
+  },
+  "42-black-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "42-black-adult-closed.webp",
+   "closed_bytes": 11614,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "42-black-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.0,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "42-black-adult.webp",
+   "sheet_bytes": 60104,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/42/black/adult.png"
+  },
+  "45-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "45-albino-adult-closed.webp",
+   "closed_bytes": 7946,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "45-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 3.8,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "45-albino-adult.webp",
+   "sheet_bytes": 64286,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/45/albino/adult.png"
+  },
   "45-albino-effect-stardust": {
    "cell_cols": 29,
    "cell_px": [
@@ -111,6 +531,230 @@
     400
    ],
    "source": "https://media.rescreatu.com/pets/45/albino/effect-stardust.png"
+  },
+  "53-achromatic-effect-cosmic": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "53-achromatic-effect-cosmic-closed.webp",
+   "closed_bytes": 11544,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "53-achromatic-effect-cosmic",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.6,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "53-achromatic-effect-cosmic.webp",
+   "sheet_bytes": 109614,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/53/achromatic/effect-cosmic.png"
+  },
+  "53-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "53-albino-adult-closed.webp",
+   "closed_bytes": 9260,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "53-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.1,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "53-albino-adult.webp",
+   "sheet_bytes": 102412,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/53/albino/adult.png"
+  },
+  "53-black-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "53-black-adult-closed.webp",
+   "closed_bytes": 13262,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "53-black-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.7,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "53-black-adult.webp",
+   "sheet_bytes": 99256,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/53/black/adult.png"
+  },
+  "54-achromatic-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "54-achromatic-adult-closed.webp",
+   "closed_bytes": 7980,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "54-achromatic-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.4,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "54-achromatic-adult.webp",
+   "sheet_bytes": 60648,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/54/achromatic/adult.png"
+  },
+  "54-silver-effect-ageless-middle": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "54-silver-effect-ageless-middle-closed.webp",
+   "closed_bytes": 5474,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "54-silver-effect-ageless-middle",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 3.4,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "54-silver-effect-ageless-middle.webp",
+   "sheet_bytes": 32200,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/54/silver/effect-ageless-middle.png"
+  },
+  "56-albino-adult": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "56-albino-adult-closed.webp",
+   "closed_bytes": 8398,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "56-albino-adult",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 3.7,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "56-albino-adult.webp",
+   "sheet_bytes": 71360,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/56/albino/adult.png"
+  },
+  "57-achromatic-effect-stardust": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "57-achromatic-effect-stardust-closed.webp",
+   "closed_bytes": 17892,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "57-achromatic-effect-stardust",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 5.0,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "57-achromatic-effect-stardust.webp",
+   "sheet_bytes": 101772,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/57/achromatic/effect-stardust.png"
+  },
+  "57-albino-effect-stardust": {
+   "cell_cols": 29,
+   "cell_px": [
+    7.0,
+    13.0
+   ],
+   "cell_rows": 15,
+   "closed": "57-albino-effect-stardust-closed.webp",
+   "closed_bytes": 13986,
+   "cols": 8,
+   "duration_s": 1.333,
+   "fps": 12.0,
+   "frame_px": 200,
+   "frames": 16,
+   "key": "57-albino-effect-stardust",
+   "megapixels": 0.64,
+   "quality": 32,
+   "render_s": 4.9,
+   "rows": 2,
+   "scale": 1,
+   "sheet": "57-albino-effect-stardust.webp",
+   "sheet_bytes": 104158,
+   "sheet_px": [
+    1600,
+    400
+   ],
+   "source": "https://media.rescreatu.com/pets/57/albino/effect-stardust.png"
   },
   "7-ginger-effect-derp-baby": {
    "cell_cols": 29,

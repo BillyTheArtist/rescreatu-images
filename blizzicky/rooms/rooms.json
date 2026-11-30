@@ -60,24 +60,30 @@
   "max_adj_diff": 0.159
  },
  "garden": {
-  "frames": 58,
-  "median_adj": 0.169,
-  "wrap": 0.78,
-  "wrap_x": 4.61,
-  "max_adj": 0.203,
-  "pop_x": 1.2,
-  "mirror": 0.554,
+  "frames": 80,
+  "median_adj": 0.176,
+  "wrap": 0.559,
+  "wrap_x": 3.17,
+  "max_adj": 0.19,
+  "pop_x": 1.08,
+  "mirror": 0.375,
   "loop": "SEAM",
-  "mp4_bytes": 901641,
-  "poster_bytes": 50742,
-  "px": [
-   1920,
-   1080
+  "mp4_bytes": 3252169,
+  "poster_bytes": 56974,
+  "poster_px": [
+   1280,
+   720
   ],
-  "fps": 12,
-  "crf": 26,
-  "wrap_diff": 0.78,
-  "max_adj_diff": 0.203
+  "px": [
+   2560,
+   1440
+  ],
+  "fps": 12.0,
+  "crf": 24,
+  "src_frames": 41,
+  "dur_s": 6.667,
+  "wrap_diff": 0.559,
+  "max_adj_diff": 0.19
  },
  "void": {
   "frames": 58,

@@ -7,85 +7,16 @@
 @keyframes bzk-off{to{opacity:0;visibility:hidden}}
 .bzk-stage{position:absolute;inset:0}
 .bzk-pa{position:absolute;width:0;height:0}
-.bzk-wall{position:absolute;inset:0;z-index:0;background:url(rooms/poster-sky.webp) center center / cover no-repeat var(--ink)}
+.bzk-wall{position:absolute;inset:0;z-index:0;background:url(rooms/poster-garden.webp) center center / cover no-repeat var(--ink)}
 .bzk-rm{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:1;background-position:center center;background-size:cover;background-repeat:no-repeat;background-color:var(--ink);transition:opacity 0s linear var(--mdur),visibility 0s linear var(--mdur)}
 #my-overlay .bzk-rm > video{position:absolute;inset:0;display:none;width:100%;height:100%;object-fit:cover;object-position:center center;image-rendering:auto;transition:display 0s linear var(--mdur);transition-behavior:allow-discrete}
-.bzk-rm.m-sky{background-image:url(rooms/poster-sky.webp)}
-.bzk-rm.m-water{background-image:url(rooms/poster-water.webp)}
-.bzk-rm.m-cathedral{background-image:url(rooms/poster-cathedral.webp)}
 .bzk-rm.m-garden{background-image:url(rooms/poster-garden.webp)}
-.bzk-rm.m-void{background-image:url(rooms/poster-void.webp)}
-.bzk-rm.m-geode{background-image:url(rooms/poster-geode.webp)}
-@keyframes bzk-m-sky{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-sky{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-water{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-water{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-cathedral{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-cathedral{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-garden{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-garden{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-void{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-void{0%,92%{opacity:.34}100%{opacity:0}}
-@keyframes bzk-m-geode{from{-webkit-mask-position:0 0%;mask-position:0 0%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes bzk-c-geode{0%,92%{opacity:.34}100%{opacity:0}}
-@media (max-width:620px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-p.webp);--mb:url(fx/morph-band-f-p.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-p.webp);--mb:url(fx/morph-band-b-p.webp)}}
-@media (min-width:621px) and (max-width:1700px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-s.webp);--mb:url(fx/morph-band-f-s.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-s.webp);--mb:url(fx/morph-band-b-s.webp)}}
-@media (min-width:1701px) and (max-width:2200px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-m.webp);--mb:url(fx/morph-band-f-m.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-m.webp);--mb:url(fx/morph-band-b-m.webp)}}
-@media (min-width:2201px){.bzk-pa.da:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-f-l.webp);--mb:url(fx/morph-band-f-l.webp)}.bzk-pa.db:target ~ .bzk-stage{--mrun:var(--mk);--crun:var(--ck);--grun:var(--gk);--mf:url(fx/morph-front-b-l.webp);--mb:url(fx/morph-band-b-l.webp)}}
-.bzk-pa.da:target ~ .bzk-stage .bzk-rm,.bzk-pa.db:target ~ .bzk-stage .bzk-rm{image-rendering:pixelated}
-.bzk-cb{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;image-rendering:pixelated;overflow:hidden;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-image:var(--mb);mask-image:var(--mb);-webkit-mask-position:0 0;mask-position:0 0}
-.bzk-pa.da:target ~ .bzk-stage .bzk-cb,.bzk-pa.db:target ~ .bzk-stage .bzk-cb{opacity:.34;animation:var(--mrun,none) var(--mdur) steps(24,jump-none) both,var(--crun,none) var(--mdur) linear both}
-.bzk-cg{position:absolute;inset:-448px;display:block;background:var(--tint);image-rendering:auto;-webkit-mask-image:url(fx/churn.webp);mask-image:url(fx/churn.webp);-webkit-mask-size:448px 416px;mask-size:448px 416px;-webkit-mask-repeat:repeat;mask-repeat:repeat;will-change:transform;animation-name:var(--grun,none);animation-duration:0.68s;animation-timing-function:steps(1,end);animation-iteration-count:3;animation-fill-mode:both}
-@keyframes bzk-g-sky{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-water{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-cathedral{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-garden{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-void{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-@keyframes bzk-g-geode{0%{transform:translate3d(-210px,-325px,0)}12.5%{transform:translate3d(-378px,-273px,0)}25%{transform:translate3d(-42px,-91px,0)}37.5%{transform:translate3d(-315px,-65px,0)}50%{transform:translate3d(-378px,-143px,0)}62.5%{transform:translate3d(-7px,-52px,0)}75%{transform:translate3d(-56px,-117px,0)}87.5%{transform:translate3d(-420px,-91px,0)}}
-.bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
+.bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
+#my-overlay .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
 .bzk-pa:target ~ .bzk-stage .bzk-rm{opacity:0;visibility:hidden;z-index:1;transition:opacity 0s linear var(--swp),visibility 0s linear var(--swp)}
 #my-overlay .bzk-pa:target ~ .bzk-stage .bzk-rm > video{display:none;transition:display 0s linear var(--swp);transition-behavior:allow-discrete}
-.bzk-pa.f1:target ~ .bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f1:target ~ .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
-.bzk-pa.f2:target ~ .bzk-stage .bzk-rm.m-void{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f2:target ~ .bzk-stage .bzk-rm.m-void > video{display:block;transition:none}
-.bzk-pa.f3:target ~ .bzk-stage .bzk-rm.m-geode{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f3:target ~ .bzk-stage .bzk-rm.m-geode > video{display:block;transition:none}
-.bzk-pa.f4:target ~ .bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f4:target ~ .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
-.bzk-pa.f5:target ~ .bzk-stage .bzk-rm.m-cathedral{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f5:target ~ .bzk-stage .bzk-rm.m-cathedral > video{display:block;transition:none}
-.bzk-pa.f6:target ~ .bzk-stage .bzk-rm.m-water{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f6:target ~ .bzk-stage .bzk-rm.m-water > video{display:block;transition:none}
-.bzk-pa.f7:target ~ .bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f7:target ~ .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
-.bzk-pa.f8:target ~ .bzk-stage .bzk-rm.m-void{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f8:target ~ .bzk-stage .bzk-rm.m-void > video{display:block;transition:none}
-.bzk-pa.f9:target ~ .bzk-stage .bzk-rm.m-geode{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f9:target ~ .bzk-stage .bzk-rm.m-geode > video{display:block;transition:none}
-.bzk-pa.f10:target ~ .bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f10:target ~ .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
-.bzk-pa.f11:target ~ .bzk-stage .bzk-rm.m-cathedral{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f11:target ~ .bzk-stage .bzk-rm.m-cathedral > video{display:block;transition:none}
-.bzk-pa.f12:target ~ .bzk-stage .bzk-rm.m-water{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f12:target ~ .bzk-stage .bzk-rm.m-water > video{display:block;transition:none}
-.bzk-pa.f13:target ~ .bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f13:target ~ .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
-.bzk-pa.f14:target ~ .bzk-stage .bzk-rm.m-void{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f14:target ~ .bzk-stage .bzk-rm.m-void > video{display:block;transition:none}
-.bzk-pa.f15:target ~ .bzk-stage .bzk-rm.m-geode{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f15:target ~ .bzk-stage .bzk-rm.m-geode > video{display:block;transition:none}
-.bzk-pa.f16:target ~ .bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f16:target ~ .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
-.bzk-pa.f17:target ~ .bzk-stage .bzk-rm.m-cathedral{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f17:target ~ .bzk-stage .bzk-rm.m-cathedral > video{display:block;transition:none}
-.bzk-pa.f18:target ~ .bzk-stage .bzk-rm.m-water{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f18:target ~ .bzk-stage .bzk-rm.m-water > video{display:block;transition:none}
-.bzk-pa.f19:target ~ .bzk-stage .bzk-rm.m-sky{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f19:target ~ .bzk-stage .bzk-rm.m-sky > video{display:block;transition:none}
-.bzk-pa.f20:target ~ .bzk-stage .bzk-rm.m-void{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
-#my-overlay .bzk-pa.f20:target ~ .bzk-stage .bzk-rm.m-void > video{display:block;transition:none}
+.bzk-pa:target ~ .bzk-stage .bzk-rm.m-garden{opacity:1;visibility:visible;z-index:2;transition:none;-webkit-mask-image:var(--mf);mask-image:var(--mf);-webkit-mask-size:var(--msz);mask-size:var(--msz);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;animation-name:var(--mrun,none);animation-duration:var(--mdur);animation-timing-function:steps(24,jump-none);animation-fill-mode:both}
+#my-overlay .bzk-pa:target ~ .bzk-stage .bzk-rm.m-garden > video{display:block;transition:none}
 .bzk-row{position:absolute;left:50%;top:var(--cy);width:0;height:0;z-index:5}
 .bzk-pet{position:absolute;left:calc(var(--sz) / -2);top:calc(var(--sz) / -2);width:var(--sz);height:var(--sz);display:none;transform:translateX(var(--x,0px)) scale(var(--s,1));opacity:var(--o,1);will-change:transform;transition:transform var(--slide) cubic-bezier(.3,.7,.2,1),opacity var(--slide) linear}
 .bzk-pet > u,.bzk-pet > span,.bzk-pet > img{position:absolute;top:0;left:0;width:var(--sz);height:var(--sz);display:block}
@@ -426,8 +357,8 @@
 .bzk-stage .bzk-pet:nth-child(1) .bzk-win{display:block}
 .bzk-stage .n1{visibility:visible;--run:bzk-type}
 .bzk-stage .bzk-bp.n1{display:block}
-.bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp)}
 .bzk-pa:target ~ .bzk-stage .bzk-pet{display:none;--flt:var(--tf);--hon:none;--rvx:none;--rvy:none}
 .bzk-pa:target ~ .bzk-stage .bzk-win{display:none}
 .bzk-pa:target ~ .bzk-stage .bzk-fo{visibility:hidden;--run:none}
@@ -445,8 +376,8 @@
 .bzk-pa.f1:target ~ .bzk-stage .bzk-pet:nth-child(1) .bzk-win{display:block}
 .bzk-pa.f1:target ~ .bzk-stage .n1{visibility:visible;--run:bzk-type}
 .bzk-pa.f1:target ~ .bzk-stage .bzk-bp.n1{display:block}
-.bzk-pa.f1:target ~ .bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-pa.f1:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-pa.f1:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f1:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:0px;--s:var(--fs)}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
@@ -459,8 +390,8 @@
 .bzk-pa.f2:target ~ .bzk-stage .bzk-pet:nth-child(2) .bzk-win{display:block}
 .bzk-pa.f2:target ~ .bzk-stage .n2{visibility:visible;--run:bzk-type}
 .bzk-pa.f2:target ~ .bzk-stage .bzk-bp.n2{display:block}
-.bzk-pa.f2:target ~ .bzk-stage{--trot:220.9;--tsat:1.86;--mk:bzk-m-void;--ck:bzk-c-void;--gk:bzk-g-void}
-.bzk-pa.f2:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp)}
+.bzk-pa.f2:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f2:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:0px;--s:var(--fs)}
@@ -473,8 +404,8 @@
 .bzk-pa.f3:target ~ .bzk-stage .bzk-pet:nth-child(3) .bzk-win{display:block}
 .bzk-pa.f3:target ~ .bzk-stage .n3{visibility:visible;--run:bzk-type}
 .bzk-pa.f3:target ~ .bzk-stage .bzk-bp.n3{display:block}
-.bzk-pa.f3:target ~ .bzk-stage{--trot:267.6;--tsat:1.86;--mk:bzk-m-geode;--ck:bzk-c-geode;--gk:bzk-g-geode}
-.bzk-pa.f3:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp)}
+.bzk-pa.f3:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f3:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -487,8 +418,8 @@
 .bzk-pa.f4:target ~ .bzk-stage .bzk-pet:nth-child(4) .bzk-win{display:block}
 .bzk-pa.f4:target ~ .bzk-stage .n4{visibility:visible;--run:bzk-type}
 .bzk-pa.f4:target ~ .bzk-stage .bzk-bp.n4{display:block}
-.bzk-pa.f4:target ~ .bzk-stage{--trot:65.7;--tsat:1.86;--mk:bzk-m-garden;--ck:bzk-c-garden;--gk:bzk-g-garden}
-.bzk-pa.f4:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp)}
+.bzk-pa.f4:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f4:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -501,8 +432,8 @@
 .bzk-pa.f5:target ~ .bzk-stage .bzk-pet:nth-child(5) .bzk-win{display:block}
 .bzk-pa.f5:target ~ .bzk-stage .n5{visibility:visible;--run:bzk-type}
 .bzk-pa.f5:target ~ .bzk-stage .bzk-bp.n5{display:block}
-.bzk-pa.f5:target ~ .bzk-stage{--trot:-6.3;--tsat:1.86;--mk:bzk-m-cathedral;--ck:bzk-c-cathedral;--gk:bzk-g-cathedral}
-.bzk-pa.f5:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp)}
+.bzk-pa.f5:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f5:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -515,8 +446,8 @@
 .bzk-pa.f6:target ~ .bzk-stage .bzk-pet:nth-child(6) .bzk-win{display:block}
 .bzk-pa.f6:target ~ .bzk-stage .n6{visibility:visible;--run:bzk-type}
 .bzk-pa.f6:target ~ .bzk-stage .bzk-bp.n6{display:block}
-.bzk-pa.f6:target ~ .bzk-stage{--trot:141.5;--tsat:1.86;--mk:bzk-m-water;--ck:bzk-c-water;--gk:bzk-g-water}
-.bzk-pa.f6:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp)}
+.bzk-pa.f6:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f6:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp)}
 .bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(4){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -529,8 +460,8 @@
 .bzk-pa.f7:target ~ .bzk-stage .bzk-pet:nth-child(7) .bzk-win{display:block}
 .bzk-pa.f7:target ~ .bzk-stage .n7{visibility:visible;--run:bzk-type}
 .bzk-pa.f7:target ~ .bzk-stage .bzk-bp.n7{display:block}
-.bzk-pa.f7:target ~ .bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-pa.f7:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-pa.f7:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f7:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp)}
 .bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(5){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -543,8 +474,8 @@
 .bzk-pa.f8:target ~ .bzk-stage .bzk-pet:nth-child(8) .bzk-win{display:block}
 .bzk-pa.f8:target ~ .bzk-stage .n8{visibility:visible;--run:bzk-type}
 .bzk-pa.f8:target ~ .bzk-stage .bzk-bp.n8{display:block}
-.bzk-pa.f8:target ~ .bzk-stage{--trot:220.9;--tsat:1.86;--mk:bzk-m-void;--ck:bzk-c-void;--gk:bzk-g-void}
-.bzk-pa.f8:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp)}
+.bzk-pa.f8:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f8:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp)}
 .bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(6){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -557,8 +488,8 @@
 .bzk-pa.f9:target ~ .bzk-stage .bzk-pet:nth-child(9) .bzk-win{display:block}
 .bzk-pa.f9:target ~ .bzk-stage .n9{visibility:visible;--run:bzk-type}
 .bzk-pa.f9:target ~ .bzk-stage .bzk-bp.n9{display:block}
-.bzk-pa.f9:target ~ .bzk-stage{--trot:267.6;--tsat:1.86;--mk:bzk-m-geode;--ck:bzk-c-geode;--gk:bzk-g-geode}
-.bzk-pa.f9:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp)}
+.bzk-pa.f9:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f9:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp)}
 .bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(7){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -571,8 +502,8 @@
 .bzk-pa.f10:target ~ .bzk-stage .bzk-pet:nth-child(10) .bzk-win{display:block}
 .bzk-pa.f10:target ~ .bzk-stage .n10{visibility:visible;--run:bzk-type}
 .bzk-pa.f10:target ~ .bzk-stage .bzk-bp.n10{display:block}
-.bzk-pa.f10:target ~ .bzk-stage{--trot:65.7;--tsat:1.86;--mk:bzk-m-garden;--ck:bzk-c-garden;--gk:bzk-g-garden}
-.bzk-pa.f10:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp)}
+.bzk-pa.f10:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f10:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
 .bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(8){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -585,8 +516,8 @@
 .bzk-pa.f11:target ~ .bzk-stage .bzk-pet:nth-child(11) .bzk-win{display:block}
 .bzk-pa.f11:target ~ .bzk-stage .n11{visibility:visible;--run:bzk-type}
 .bzk-pa.f11:target ~ .bzk-stage .bzk-bp.n11{display:block}
-.bzk-pa.f11:target ~ .bzk-stage{--trot:-6.3;--tsat:1.86;--mk:bzk-m-cathedral;--ck:bzk-c-cathedral;--gk:bzk-g-cathedral}
-.bzk-pa.f11:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp)}
+.bzk-pa.f11:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f11:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp)}
 .bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(9){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -599,8 +530,8 @@
 .bzk-pa.f12:target ~ .bzk-stage .bzk-pet:nth-child(12) .bzk-win{display:block}
 .bzk-pa.f12:target ~ .bzk-stage .n12{visibility:visible;--run:bzk-type}
 .bzk-pa.f12:target ~ .bzk-stage .bzk-bp.n12{display:block}
-.bzk-pa.f12:target ~ .bzk-stage{--trot:141.5;--tsat:1.86;--mk:bzk-m-water;--ck:bzk-c-water;--gk:bzk-g-water}
-.bzk-pa.f12:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp)}
+.bzk-pa.f12:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f12:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp)}
 .bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(10){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -613,8 +544,8 @@
 .bzk-pa.f13:target ~ .bzk-stage .bzk-pet:nth-child(13) .bzk-win{display:block}
 .bzk-pa.f13:target ~ .bzk-stage .n13{visibility:visible;--run:bzk-type}
 .bzk-pa.f13:target ~ .bzk-stage .bzk-bp.n13{display:block}
-.bzk-pa.f13:target ~ .bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-pa.f13:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-pa.f13:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f13:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp)}
 .bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(11){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -627,8 +558,8 @@
 .bzk-pa.f14:target ~ .bzk-stage .bzk-pet:nth-child(14) .bzk-win{display:block}
 .bzk-pa.f14:target ~ .bzk-stage .n14{visibility:visible;--run:bzk-type}
 .bzk-pa.f14:target ~ .bzk-stage .bzk-bp.n14{display:block}
-.bzk-pa.f14:target ~ .bzk-stage{--trot:220.9;--tsat:1.86;--mk:bzk-m-void;--ck:bzk-c-void;--gk:bzk-g-void}
-.bzk-pa.f14:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp)}
+.bzk-pa.f14:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f14:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp)}
 .bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(12){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -641,8 +572,8 @@
 .bzk-pa.f15:target ~ .bzk-stage .bzk-pet:nth-child(15) .bzk-win{display:block}
 .bzk-pa.f15:target ~ .bzk-stage .n15{visibility:visible;--run:bzk-type}
 .bzk-pa.f15:target ~ .bzk-stage .bzk-bp.n15{display:block}
-.bzk-pa.f15:target ~ .bzk-stage{--trot:267.6;--tsat:1.86;--mk:bzk-m-geode;--ck:bzk-c-geode;--gk:bzk-g-geode}
-.bzk-pa.f15:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp)}
+.bzk-pa.f15:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f15:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp)}
 .bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(13){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -655,8 +586,8 @@
 .bzk-pa.f16:target ~ .bzk-stage .bzk-pet:nth-child(16) .bzk-win{display:block}
 .bzk-pa.f16:target ~ .bzk-stage .n16{visibility:visible;--run:bzk-type}
 .bzk-pa.f16:target ~ .bzk-stage .bzk-bp.n16{display:block}
-.bzk-pa.f16:target ~ .bzk-stage{--trot:65.7;--tsat:1.86;--mk:bzk-m-garden;--ck:bzk-c-garden;--gk:bzk-g-garden}
-.bzk-pa.f16:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(rooms/poster-geode.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp)}
+.bzk-pa.f16:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f16:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/45-albino-effect-stardust.webp),url(plates/b-L-ink-45-albino-effect-stardust.webp),url(plates/b-L-lit-45-albino-effect-stardust.webp),url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp)}
 .bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(14){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
 .bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * -1 + var(--step) * 0);--s:var(--near)}
@@ -669,8 +600,8 @@
 .bzk-pa.f17:target ~ .bzk-stage .bzk-pet:nth-child(17) .bzk-win{display:block}
 .bzk-pa.f17:target ~ .bzk-stage .n17{visibility:visible;--run:bzk-type}
 .bzk-pa.f17:target ~ .bzk-stage .bzk-bp.n17{display:block}
-.bzk-pa.f17:target ~ .bzk-stage{--trot:-6.3;--tsat:1.86;--mk:bzk-m-cathedral;--ck:bzk-c-cathedral;--gk:bzk-g-cathedral}
-.bzk-pa.f17:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(rooms/poster-garden.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp)}
+.bzk-pa.f17:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f17:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/71-albino-effect-derp.webp),url(plates/b-L-ink-71-albino-effect-derp.webp),url(plates/b-L-lit-71-albino-effect-derp.webp),url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp)}
 .bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
 .bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(15){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
 .bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * -1 + var(--step) * -1);--s:var(--near)}
@@ -683,8 +614,8 @@
 .bzk-pa.f18:target ~ .bzk-stage .bzk-pet:nth-child(18) .bzk-win{display:block}
 .bzk-pa.f18:target ~ .bzk-stage .n18{visibility:visible;--run:bzk-type}
 .bzk-pa.f18:target ~ .bzk-stage .bzk-bp.n18{display:block}
-.bzk-pa.f18:target ~ .bzk-stage{--trot:141.5;--tsat:1.86;--mk:bzk-m-water;--ck:bzk-c-water;--gk:bzk-g-water}
-.bzk-pa.f18:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(rooms/poster-cathedral.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp)}
+.bzk-pa.f18:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f18:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/33-rainbow-effect-cosmic.webp),url(plates/b-L-ink-33-rainbow-effect-cosmic.webp),url(plates/b-L-lit-33-rainbow-effect-cosmic.webp),url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp)}
 .bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
 .bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
 .bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(16){display:block;--x:calc(var(--gap) * -1 + var(--step) * -2);--s:var(--near)}
@@ -697,8 +628,8 @@
 .bzk-pa.f19:target ~ .bzk-stage .bzk-pet:nth-child(19) .bzk-win{display:block}
 .bzk-pa.f19:target ~ .bzk-stage .n19{visibility:visible;--run:bzk-type}
 .bzk-pa.f19:target ~ .bzk-stage .bzk-bp.n19{display:block}
-.bzk-pa.f19:target ~ .bzk-stage{--trot:170.3;--tsat:1.86;--mk:bzk-m-sky;--ck:bzk-c-sky;--gk:bzk-g-sky}
-.bzk-pa.f19:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(rooms/poster-water.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp),url(rooms/poster-void.webp)}
+.bzk-pa.f19:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f19:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/37-albino-effect-frostlight.webp),url(plates/b-L-ink-37-albino-effect-frostlight.webp),url(plates/b-L-lit-37-albino-effect-frostlight.webp),url(reveal/30-black-effect-undead.webp),url(plates/b-L-ink-30-black-effect-undead.webp),url(plates/b-L-lit-30-black-effect-undead.webp)}
 .bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(1){display:block;--x:calc(var(--gap) * 1 + var(--step) * 0);--s:var(--near)}
 .bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(2){display:block;--x:calc(var(--gap) * 1 + var(--step) * 1);--s:var(--near)}
 .bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(3){display:block;--x:calc(var(--gap) * 1 + var(--step) * 2);--s:var(--near)}
@@ -711,8 +642,8 @@
 .bzk-pa.f20:target ~ .bzk-stage .bzk-pet:nth-child(20) .bzk-win{display:block}
 .bzk-pa.f20:target ~ .bzk-stage .n20{visibility:visible;--run:bzk-type}
 .bzk-pa.f20:target ~ .bzk-stage .bzk-bp.n20{display:block}
-.bzk-pa.f20:target ~ .bzk-stage{--trot:220.9;--tsat:1.86;--mk:bzk-m-void;--ck:bzk-c-void;--gk:bzk-g-void}
-.bzk-pa.f20:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp),url(rooms/poster-sky.webp)}
+.bzk-pa.f20:target ~ .bzk-stage{--trot:65.7;--tsat:1.86}
+.bzk-pa.f20:target ~ .bzk-stage .bzk-pf{background-image:url(reveal/7-ginger-effect-derp-baby.webp),url(plates/b-L-ink-7-ginger-effect-derp-baby.webp),url(plates/b-L-lit-7-ginger-effect-derp-baby.webp)}
 .bzk-stage .bzk-pet{--rvd:var(--boot)}
 .bzk-pa:target ~ .bzk-stage .bzk-pet{--rvd:0s}
 @media (max-height:800px) and (min-width:621px){#my-overlay{--cy:39%}}

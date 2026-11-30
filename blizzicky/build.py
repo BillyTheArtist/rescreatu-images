@@ -6,8 +6,13 @@ blizzicky LITE - Rescreatu profile builder, built to a weight budget.
 The heavy build looked right and was slow on a Mac and on a strong PC. This
 one puts weight and draw cost first:
 
-  * SIX ROOM LOOPS, ONE PER ENVIRONMENT KIND, not one per pet. A pet's
-    `kind` in pets.txt picks its room, so twenty pets still ship six videos.
+  * ONE ROOM LOOP FOR THE WHOLE PAGE. Billy, 2026-11-26: "what if we did
+    one background, this one, but in a high resolution longer animation?
+    That should simplify a lot and make load easier right?" - so --room
+    (default garden / OVERGROWTH) picks the single room every pet stands
+    in, a pet's `kind` in pets.txt no longer picks a video, and the page
+    ships ONE <video> instead of six. Twenty pets download one loop.
+    The other five rooms stay on disk and are referenced from nothing.
   * EACH LOOP IS A TRUE PING-PONG: frames 0..N-1 then N-2..1, so the wrap
     pair is one source step like every other pair. No crossfade, no cut.
     rooms/rooms.json carries the measured proof.
@@ -117,8 +122,35 @@ FX_DIR = "fx/"
 CHURN_ITER = 3    # .68 s a turn, so three turns cover the 1.4 s morph
 
 ROOM_DIR = "rooms/"
+# THE ONE ROOM. --room KIND overrides it. A pet's `kind` is still read and
+# still validated against KINDS, because it is what the renderer measured for
+# that pet and it still names the pet's palette ramp, but it no longer picks a
+# video: every pet stands in THIS room, and the tint a neighbour wears is this
+# room's tint. With a single room there is never a change of room, so the
+# morph below is emitted only when more than one room ships.
+ROOM = "garden"
 PLATE_DIR = "plates/"
 REVEAL_DIR = "reveal/"
+
+# ---- the plate's own text row, covered and redrawn ----------------------- #
+# MEASURED off plates/b-L-ink-*.webp and b-P-ink-*.webp, 2026-11-30. The
+# captured plate BAKES THE PET'S NAME AND THE COUNT into row y 39..65: the
+# left block reads PLACEHOLDER 05 and the right block 05 / 06, because the
+# capture was six placeholder pets. Twenty-three real pets would wear a
+# stranger's name on every bar. Recapturing twenty-three plates is a capture
+# job; covering those two blocks and setting live text in the SAME CELL GRID
+# is a build one. The renderer draws this row at two cells a glyph: 14 px
+# advance, 26 px line, so the font-size is 14 / 0.6 = 23.3333 plate px (IBM
+# Plex Mono's advance is 0.6em) and the text lands on the same grid.
+BAR_TXT = {
+    # tag: (name box, count box) in plate pixels, x y w h
+    "L": ((14, 39, 196, 26), (1008, 39, 98, 26)),
+    "P": ((14, 39, 196, 26), (287, 39, 98, 26)),
+}
+BAR_CELL = 14.0        # the row's glyph advance, in plate pixels
+BAR_EM = BAR_CELL / 0.6
+BAR_COVER = "#161818"  # the plate's own ground under that row, measured
+BAR_NAME_N = 14        # NAME + " NN" fits the 196 px block at 14 px a glyph
 
 # the kind's four-stop ramp, as in the heavy build (hue, lightness, sat mult)
 ENV = {
@@ -252,21 +284,62 @@ def read_plates(warn):
     return man
 
 
+def plate_pair(key):
+    """The two files for one plate key, or {} when either is missing."""
+    out = {}
+    for tag in ("L", "P"):
+        got = {}
+        for state in ("ink", "lit"):
+            f = "b-%s-%s-%s.webp" % (tag, state, key)
+            if os.path.isfile(os.path.join(HERE, PLATE_DIR, f)):
+                got[state] = PLATE_DIR + f
+        if len(got) == 2:
+            out[tag] = got
+    return out
+
+
+def plate_fallback(man, warn):
+    """ONE PLATE FOR EVERY PET THAT HAS NONE OF ITS OWN.
+
+    The plates in plates/ are the heavy build's capture of six placeholder
+    pets, so a pet outside that six - every one of Billy's real pets - has
+    no plate of its own and the bar would ship with no picture at all. With
+    ONE room the plate is no longer the pet's: the bar's colour is the
+    room's colour, so the plate captured in the ROOM's own env is the right
+    one for all of them, and because every pet names the SAME TWO FILES the
+    visitor downloads the plate once instead of once a pet.
+    """
+    for key, w in sorted((man.get("walls") or {}).items()):
+        if (w or {}).get("env") == ROOM:
+            pair = plate_pair(key)
+            if pair:
+                return key, pair
+    for key in sorted((man.get("walls") or {})):
+        pair = plate_pair(key)
+        if pair:
+            warn.append("no plate captured in the %s room - the bar wears "
+                        "%s's plate" % (ROOM, key))
+            return key, pair
+    return None, {}
+
+
 def attach_plates(pets, man, warn):
     """Each pet's own bar picture, plain and lit, landscape and portrait.
     The files are the heavy build's: one captured plate per pet state."""
+    fb_key, fb = plate_fallback(man, warn) if man else (None, {})
+    borrowed = []
     for p in pets:
-        p["bar"] = {}
-        for tag in ("L", "P"):
-            got = {}
-            for state in ("ink", "lit"):
-                f = "b-%s-%s-%s.webp" % (tag, state, p["key"])
-                if os.path.isfile(os.path.join(HERE, PLATE_DIR, f)):
-                    got[state] = PLATE_DIR + f
-            if len(got) == 2:
-                p["bar"][tag] = got
+        p["bar"] = plate_pair(p["key"])
         if not p["bar"]:
-            warn.append("no bar plate for %s" % p["key"])
+            p["bar"] = dict(fb)
+            if fb:
+                borrowed.append(p["key"])
+            else:
+                warn.append("no bar plate for %s" % p["key"])
+    if borrowed:
+        warn.append("%d of %d pets have no plate of their own and wear the "
+                    "%s plate (one download, not %d)"
+                    % (len(borrowed), len(pets), fb_key, len(borrowed)))
 
 
 # --------------------------------------------------------------------------- #
@@ -274,13 +347,18 @@ def attach_plates(pets, man, warn):
 # --------------------------------------------------------------------------- #
 
 def read_rooms(warn):
-    """One loop and one poster per kind, with the loop proof that made them."""
+    """THE one loop and its poster, with the loop proof that made them.
+
+    Only ROOM is read. The other five room-*.mp4 and poster-*.webp are left
+    where they are and are not opened, not measured and not named anywhere in
+    the CSS or the paste.
+    """
     path = os.path.join(HERE, ROOM_DIR, "rooms.json")
     man = {}
     if os.path.isfile(path):
         man = json.load(open(path, encoding="utf-8"))
     out = {}
-    for k in KINDS:
+    for k in (ROOM,):
         mp4, pos = "room-%s.mp4" % k, "poster-%s.webp" % k
         if not os.path.isfile(os.path.join(HERE, ROOM_DIR, mp4)):
             warn.append("no loop for the %s room" % k)
@@ -299,10 +377,8 @@ def read_rooms(warn):
 
 
 def room_order(pets, rooms):
-    """The first pet's room first in the DOM, then the rest in KINDS order."""
-    first = pets[0]["kind"]
-    return ([first] if first in rooms else []) + \
-           [k for k in KINDS if k in rooms and k != first]
+    """The rooms in the DOM, in DOM order. With one room, that is one entry."""
+    return [ROOM] if ROOM in rooms else []
 
 
 # --------------------------------------------------------------------------- #
@@ -639,6 +715,16 @@ def bar_css(a, man):
     a(".bzk-nav.bzk-fo{visibility:hidden}")
     if not man:
         return
+    # THE PLATE'S TEXT ROW, COVERED AND SET LIVE. Two blocks of the captured
+    # plate are a lie on a real pet - the name block and the count block -
+    # so each is painted out in the plate's own ground and redrawn as text
+    # in the plate's own font on the plate's own cell grid. The element is
+    # inert: the index links underneath it keep the taps.
+    a(".bzk-ct{position:absolute;inset:0;pointer-events:none}")
+    a(".bzk-ct::before,.bzk-ct::after{position:absolute;display:block;"
+      "background:%s;color:var(--dim);font-family:var(--mono);font-weight:500;"
+      "white-space:pre;overflow:hidden;text-transform:uppercase;"
+      "letter-spacing:0}" % BAR_COVER)
     for tag in ("L", "P"):
         g = man["bar"][tag]
         px = g["px"]
@@ -660,6 +746,14 @@ def bar_css(a, man):
                 continue
             rules.append(".bzk-hit .%s{%s;--nm:\"%s\"}" % (cls, _box(b, px), nm))
             rules.append(".bzk-hit .%s > i::before{%s}" % (cls, _clip(b, px)))
+        # the two covered blocks, at this plate's own scale
+        bw = ("min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad)))")
+        for pseudo, box, var in (("before", BAR_TXT[tag][0], "--ctn"),
+                                 ("after", BAR_TXT[tag][1], "--ctc")):
+            extra = ("font-size:calc(%s * %.6f);line-height:calc(%s * %.6f)"
+                     % (bw, BAR_EM / px[0], bw, box[3] / float(px[0])))
+            rules.append('.bzk-ct::%s{content:var(%s," ");%s}'
+                         % (pseudo, var, _box(box, px, extra)))
         if tag == "L":
             for r in rules:
                 a(r)
@@ -780,7 +874,15 @@ def build_css(pets, man, rooms, order, fx=None):
     #     name changes, so every change of room replays the morph and two     #
     #     pets in the same room replay nothing.                               #
     # ======================================================================= #
-    m = (fx or {}).get("morph")
+    # ONE ROOM MEANS NO MORPH, AND NOTHING OF THE MORPH ON THE WIRE. The code
+    # below is the heavy build's own and is kept whole, but with a single room
+    # there is no room to morph to: --mrun would still go from undefined to a
+    # name on the first #pNa, which would run the sweep over a room that is
+    # not changing, and the four mask sheets per breakpoint plus the churn
+    # sheet would all be fetched for it. So it is emitted only when more than
+    # one room ships, and with one room no fx/ file is named in the CSS or the
+    # paste, no .bzk-cb element exists, and --mk/--ck/--gk are never set.
+    m = (fx or {}).get("morph") if len(order) > 1 else None
     if m:
         nf = int(m["frames"])
         for k in KINDS:
@@ -881,17 +983,18 @@ def build_css(pets, man, rooms, order, fx=None):
         a("#my-overlay %s .bzk-rm.m-%s > video{display:block;transition:none}"
           % (sel, kind))
 
-    roomrule(".bzk-stage", pets[0]["kind"])
+    roomrule(".bzk-stage", ROOM)
     a(".bzk-pa:target ~ .bzk-stage .bzk-rm{opacity:0;visibility:hidden;"
       "z-index:1;transition:opacity 0s linear var(--swp),"
       "visibility 0s linear var(--swp)}")
     a("#my-overlay .bzk-pa:target ~ .bzk-stage .bzk-rm > video{display:none;"
       "transition:display 0s linear var(--swp);"
       "transition-behavior:allow-discrete}")
-    seen = set()
-    for i, p in enumerate(pets, 1):
-        roomrule(".bzk-pa.f%d:target ~ .bzk-stage" % i, p["kind"])
-        seen.add(p["kind"])
+    # THE ROOM IS THE SAME ROOM IN EVERY FOCUS STATE. The hide rule above
+    # drops every .bzk-rm the moment any .bzk-pa is targeted, so each focus
+    # state still has to name the room it keeps - one rule, not one per pet,
+    # because with a single room every pet's rule was the same text.
+    roomrule(".bzk-pa:target ~ .bzk-stage", ROOM)
 
     # ---- the row ----------------------------------------------------------
     a(".bzk-row{position:absolute;left:50%;top:var(--cy);width:0;height:0;"
@@ -1071,6 +1174,20 @@ def build_css(pets, man, rooms, order, fx=None):
         a("@media (max-width:620px){.bzk-stage{--lit:url(%s)}}"
           % pets[0]["bar"]["P"]["lit"])
 
+    # WHAT THE BAR SAYS, PER FOCUS. The plate's two text blocks are covered
+    # above; the words that go back on them are the focused pet's, and the
+    # count is the real one - 23, not the six the plate was captured with.
+    # The name block is 14 cells wide, so a name longer than 11 is cut here
+    # rather than spilling over the plate's own rule.
+    def ctn(p, i):
+        nm = re.sub(r'[^A-Za-z0-9 ]', "", p["name"]).upper()
+        return "%s %02d" % (nm[:BAR_NAME_N - 3], i)
+    ctc = "%%02d / %02d" % len(pets)
+    a('.bzk-stage{--ctn:"%s";--ctc:"%s"}' % (ctn(pets[0], 1), ctc % 1))
+    for i, p in enumerate(pets, 1):
+        a('.bzk-pa.f%d:target ~ .bzk-stage{--ctn:"%s";--ctc:"%s"}'
+          % (i, ctn(p, i), ctc % i))
+
     # ---- the state machine ------------------------------------------------- #
     # THREE ANCHORS PER PET. #pN is pet N with no direction (the index strip,
     # and any link from outside); #pNa is pet N arrived at moving forward and
@@ -1107,13 +1224,21 @@ def build_css(pets, man, rooms, order, fx=None):
         a("%s .bzk-pet:nth-child(%d) .bzk-win{display:block}" % (sel, f))
         a("%s .n%d{visibility:visible;--run:bzk-type}" % (sel, f))
         a("%s .bzk-bp.n%d{display:block}" % (sel, f))
-        trot, tsat = tint(pets[f - 1]["kind"])
-        # --swn IS THE ROOM, NOT THE PET. Two pets in the same room name
-        # the same animation, the band is never reconstructed, and the
-        # move passes with no sweep at all.
-        kk = pets[f - 1]["kind"]
-        a("%s{--trot:%s;--tsat:%s;--mk:bzk-m-%s;--ck:bzk-c-%s;--gk:bzk-g-%s}"
-          % (sel, trot, tsat, kk, kk, kk))
+        # THE TINT IS THE ROOM'S, AND THE ROOM IS THE SAME ROOM. An
+        # unfocused pet wears the wall it is standing on, and every pet
+        # stands on this one wall, so every focus state hands out the same
+        # two numbers - ROOM's, never the pet's own kind.
+        trot, tsat = tint(ROOM)
+        if len(order) > 1:
+            # --mk IS THE ROOM, NOT THE PET. Two pets in the same room name
+            # the same animation, the band is never reconstructed, and the
+            # move passes with no sweep at all. With one room nothing is
+            # named at all: see the morph section.
+            kk = ROOM
+            a("%s{--trot:%s;--tsat:%s;--mk:bzk-m-%s;--ck:bzk-c-%s;"
+              "--gk:bzk-g-%s}" % (sel, trot, tsat, kk, kk, kk))
+        else:
+            a("%s{--trot:%s;--tsat:%s}" % (sel, trot, tsat))
         # the prefetch list for this state: both neighbours' sheets, bar
         # plates and room poster
         pv, nx = ((f - 2) % n) + 1, (f % n) + 1
@@ -1125,9 +1250,14 @@ def build_css(pets, man, rooms, order, fx=None):
                 if q["bar"].get(tag):
                     urls.append(q["bar"][tag]["ink"])
                     urls.append(q["bar"][tag]["lit"])
-            e = rooms.get(q["kind"]) or {}
-            if e.get("poster"):
-                urls.append(e["poster"])
+            # NO ROOM POSTER IN THE PREFETCH WHEN THERE IS ONE ROOM. The
+            # wall already carries it as its own background, so the next
+            # pet's room is a file the browser has had since the first
+            # paint and prefetching it is a line of CSS that buys nothing.
+            if len(order) > 1:
+                e = rooms.get(ROOM) or {}
+                if e.get("poster"):
+                    urls.append(e["poster"])
         seenu, keep = set(), []
         for u in urls:
             if u not in seenu:
@@ -1236,6 +1366,11 @@ def bar_html(pets, man):
     o = ['<div class="bzk-bar">']
     for i in range(1, n + 1):
         o.append('<u class="bzk-bp n%d"></u>' % i)
+    # ONE INERT ELEMENT over the plate: its two pseudo-elements cover the
+    # plate's baked name and count and set the live ones. It sits before the
+    # hit layer, so every link in the bar still takes its own tap.
+    if man:
+        o.append('<u class="bzk-ct"></u>')
     o.append('<div class="bzk-hit">')
     slots = list(SLOTS)
     if USER_ID:
@@ -1286,7 +1421,11 @@ def body(pets, man, rooms, order, local=False):
     for k in order:
         o.append('<div class="bzk-rm m-%s"><video src="%s%s" autoplay loop '
                  'muted playsinline></video></div>' % (k, base, rooms[k]["mp4"]))
-    o.append('<u class="bzk-cb"><i class="bzk-cg"></i></u>')
+    # THE CHURN BAND IS THE MORPH'S, so with one room it is not in the paste
+    # at all: its two elements exist only to wear fx/ sheets that are no
+    # longer named, and an element nobody styles is two tags of the 35,000.
+    if len(order) > 1:
+        o.append('<u class="bzk-cb"><i class="bzk-cg"></i></u>')
     o.append("</div>")
     o.append('<div class="bzk-row">')
     for i, p in enumerate(pets, 1):
@@ -1371,9 +1510,12 @@ def check_paste(paste):
 # --------------------------------------------------------------------------- #
 
 def main(argv=None):
-    global REF
+    global REF, ROOM
     argv = list(sys.argv[1:] if argv is None else argv)
-    petfile = os.path.join(HERE, "pets.txt")
+    # THE DEFAULT IS THE REAL PETS. pets-placeholder.txt is the six-pet
+    # placeholder list this build grew up on and pets-20.txt the scale run;
+    # both are still built with --pets.
+    petfile = os.path.join(HERE, "pets-real.txt")
     # --tag -20 writes profile-20.html / profile-20.css / preview-20.html,
     # so the twenty-pet scale build sits beside the one that ships without
     # overwriting it.
@@ -1391,8 +1533,15 @@ def main(argv=None):
             tag = argv[1]; del argv[:2]
         elif argv[0].startswith("--tag="):
             tag = argv[0].split("=", 1)[1]; del argv[:1]
+        elif argv[0] == "--room" and len(argv) > 1:
+            ROOM = argv[1]; del argv[:2]
+        elif argv[0].startswith("--room="):
+            ROOM = argv[0].split("=", 1)[1]; del argv[:1]
         else:
-            sys.exit("usage: build.py [--pets FILE] [--ref REF] [--tag TAG]")
+            sys.exit("usage: build.py [--pets FILE] [--ref REF] [--tag TAG] "
+                     "[--room KIND]")
+    if ROOM not in KINDS:
+        sys.exit("--room: unknown kind %r (one of %s)" % (ROOM, ", ".join(KINDS)))
 
     pets, warn = read_pets(petfile)
     if not pets:
@@ -1450,10 +1599,14 @@ def main(argv=None):
     print("loops        : %.2f MB  posters %.0f KB  bar plates %.0f KB  "
           "sheets %.0f KB" % (vid / 1e6, pos / 1024.0, bar / 1024.0,
                               sum(s for s, _ in sheets.values()) / 1024.0))
-    if fx:
+    if fx and len(order) > 1:
         print("morph fx     : %.0f KB in %s over %d sizes, %d frames, %gs"
               % (fx["bytes"] / 1024.0, FX_DIR, len(fx["morph"]["bands"]),
                  fx["morph"]["frames"], fx["morph"]["dur_s"]))
+    elif fx:
+        print("morph fx     : NOT SHIPPED - one room, so no room ever changes "
+              "(%.0f KB in %s left on disk, named nowhere)"
+              % (fx["bytes"] / 1024.0, FX_DIR))
     print("cdn ref      : %s" % REF)
     chars = len(paste)
     each = (len(body(pets, man, rooms, order)) -

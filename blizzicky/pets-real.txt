@@ -1,0 +1,40 @@
+# Billy's 23 real pets, in his own order, read from pets-all.txt
+# (Rescreatu Explore, account Vol, 2026-11-26). Every line is a
+# `placeholder` line because the lite build never touches the network:
+# the image url is the site's own CDN url and the kind is garden for all
+# of them, which is the one room this build ships.
+#
+# Guts is not on the Explore listing Billy pasted; he gave the image url
+# himself as .../pets/2//black/adult.png. Both the double-slash form and
+# the single-slash form return 200 with the same 39,169-byte PNG, so the
+# single-slash form is the one here.
+#
+# light alternates left/right down the list, the way pets.txt and
+# pets-20.txt do. In this build it is read and validated and nothing
+# else: the lite build's light on a pet is the ROOM's, not the pet's.
+#
+# placeholder | name | image url | kind | light
+#
+placeholder | Tragedy | https://media.rescreatu.com/pets/33/achromatic/adult.png | garden | left
+placeholder | Fable | https://media.rescreatu.com/pets/33/albino/adult.png | garden | right
+placeholder | Corpse | https://media.rescreatu.com/pets/33/black/effect-cosmic.png | garden | left
+placeholder | Tattoo | https://media.rescreatu.com/pets/33/black/adult.png | garden | right
+placeholder | Taboo | https://media.rescreatu.com/pets/30/achromatic/adult.png | garden | left
+placeholder | Guts | https://media.rescreatu.com/pets/2/black/adult.png | garden | right
+placeholder | Griffith | https://media.rescreatu.com/pets/13/albino/adult.png | garden | left
+placeholder | Femto | https://media.rescreatu.com/pets/39/black/adult.png | garden | right
+placeholder | Perversion | https://media.rescreatu.com/pets/39/achromatic/adult.png | garden | left
+placeholder | Prayer | https://media.rescreatu.com/pets/39/albino/adult.png | garden | right
+placeholder | Dirt | https://media.rescreatu.com/pets/4/sepia/effect-ageless-middle.png | garden | left
+placeholder | Christ | https://media.rescreatu.com/pets/4/blonde/effect-derp.png | garden | right
+placeholder | Arbok | https://media.rescreatu.com/pets/53/black/adult.png | garden | left
+placeholder | Cobra | https://media.rescreatu.com/pets/53/albino/adult.png | garden | right
+placeholder | Bane | https://media.rescreatu.com/pets/53/achromatic/effect-cosmic.png | garden | left
+placeholder | Infinity | https://media.rescreatu.com/pets/54/silver/effect-ageless-middle.png | garden | right
+placeholder | Oppenheimer | https://media.rescreatu.com/pets/54/achromatic/adult.png | garden | left
+placeholder | Ill | https://media.rescreatu.com/pets/57/albino/effect-stardust.png | garden | right
+placeholder | Orgy | https://media.rescreatu.com/pets/57/achromatic/effect-stardust.png | garden | left
+placeholder | Old | https://media.rescreatu.com/pets/45/albino/adult.png | garden | right
+placeholder | Glass | https://media.rescreatu.com/pets/56/albino/adult.png | garden | left
+placeholder | Mushishi | https://media.rescreatu.com/pets/41/albino/adult.png | garden | right
+placeholder | Ichabod | https://media.rescreatu.com/pets/42/black/adult.png | garden | left
