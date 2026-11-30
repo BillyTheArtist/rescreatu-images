@@ -100,14 +100,27 @@ PIX_CUT = 90      # alpha at or over this is solid, under it is gone
 # The name is rasterised in UnifrakturCook 700 and sampled onto a character
 # grid; the art lives in the STYLESHEET as content:"...", so the paste
 # carries one empty span per pet and the glyphs stay crisp at any density.
-NAME_ROWS = 12
-NAME_RAMP = " .:-=+*#&@"
+NAME_ROWS = 10
 NAME_AR = 0.6     # IBM Plex Mono's advance (0.6em) over its line-height (1em)
-NAME_GAMMA = 0.60
-NAME_FLOOR = 0.08
-NAME_WIDE = 0.70  # a name is at most this much of the viewport
-NAME_HEAVY = 4    # ramp index at which a cell moves to the bright layer
-NAME_FONT = "fonts/unifrakturcook-latin-700-normal.woff2"
+NAME_WIDE = 0.70  # the WIDEST name is this much of the viewport
+NAME_FONT = "fonts/unifrakturcook-latin-700-normal.woff2"   # the fallback face
+# BILLY PICKED STYLE A, 2026-11-30, off name-options.png: BOLD BLOCK CAPITALS.
+# The blackletter never read as a word at fifteen-pixel type over a moving
+# garden - "the pet names are just not readable due to style" - so the face is
+# a heavy grotesque, set in capitals, sampled onto ten rows with a hard
+# two-step threshold: body, edge, nothing. The face is only ever touched HERE,
+# at build time; nothing about it ships, because what ships is the characters.
+NAME_FACE = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+NAME_UPPER = True
+NAME_BODY = "@"   # a cell this full or fuller is the letter's body
+NAME_EDGE = "#"   # one step lighter, and the only lighter step there is
+NAME_T_BODY = 0.45
+NAME_T_EDGE = 0.18
+NAME_STROKE = 0.0     # a bold face needs no dilation
+NAME_TRACK = 0.08     # extra space between letters, in ems
+NAME_CAP = 15          # the biggest a cell ever gets, in px
+NAME_INK = "#eef7f1"     # the body: the brightest tone on the page
+NAME_FRINGE = "#9db4ad"  # the edge, one step back from the body
 
 # ---- the morph between rooms --------------------------------------------- #
 # THE HEAVY BUILD'S OWN MORPH, PORTED. fx/ carries the sprite sheets his
@@ -148,9 +161,51 @@ BAR_TXT = {
     "P": ((14, 39, 196, 26), (287, 39, 98, 26)),
 }
 BAR_CELL = 14.0        # the row's glyph advance, in plate pixels
-BAR_EM = BAR_CELL / 0.6
-BAR_COVER = "#161818"  # the plate's own ground under that row, measured
+# MEASURED against the plate's own unlit labels (INVENTORY, EXPLORE,
+# SHOPS, MERCHANT, RANCHER in b-L-ink-*.webp), 2026-11-30, after Billy
+# said the strip was "crisper, whiter" than they are: those glyphs are
+# NOT the full cell wide - they run about 0.92 of it - they are softer
+# than a one-pixel blur, and their ink is a dim blue-grey, p99 about
+# (113,111,117) with the mean over the ink at (93,92,95). BAR_FS is the
+# glyph's size inside its 14 px cell, and it is NOT 1: the renderer set
+# smaller type on a wider cell.
+BAR_FS = 0.92
+BAR_EM = BAR_CELL / 0.6 * BAR_FS
 BAR_NAME_N = 14        # NAME + " NN" fits the 196 px block at 14 px a glyph
+# BILLY, 2026-11-30: "why is the redrawn pet name/count so high res when it
+# should be archaic ascii?" Because it was live browser text in a hinted
+# webfont sitting on a plate that is a photograph of type. So the two blocks
+# are now DRAWN AT PLATE RESOLUTION and shipped as pixels, in the plate's own
+# cell grid, with the plate's own ground under them: the strip is cut from
+# the plate itself, so there is no cover rectangle to see. The page scales
+# that strip exactly as it scales the plate, and it goes soft with it.
+# A TEXT-FREE SPAN OF THE SAME ROW, to build the ground out of. The block
+# cannot simply be copied: the plate's own PLACEHOLDER 05 is in it, and type
+# drawn over type is two words at once. MEASURED, same row (y 39..65): the
+# landscape plate is clear from 220 to 700 and the portrait plate - which is
+# crowded - from 251 to 287.
+BAR_CLEAN = {"L": (220, 700), "P": (251, 287)}
+# AND THE TEXT-FREE SPAN EACH BLOCK IS LEVELLED AGAINST: the stretch of the
+# same row right next to that block, with no type and no edge pip in it.
+# The row is not one level end to end - its left is a shade darker and a
+# shade more magenta than its right - so a patch cut from one end and
+# dropped at the other shows its edges, which is the "faintly darker
+# rectangle" Billy saw around the count.
+BAR_NEAR = {"L": {"name": (215, 320), "count": (930, 1006)},
+            "P": {"name": (212, 236), "count": (253, 285)}}
+BAR_SHEET = "plates/bar-text-%s.webp"
+BAR_FONT = "fonts/ibm-plex-mono-latin-500-normal.woff2"
+BAR_SS = 4             # supersample before the plate's own softness
+BAR_BOLD = 0.0         # no dilation: the baked labels are not dilated
+BAR_BLUR = 1.25        # the capture's softness, in plate pixels
+BAR_GLOW = 1.7         # and its bloom
+BAR_GLOW_A = 0.25
+# THE INKS ARE THE LABELS', NOT THE OLD NAME ROW'S. The plate's baked name
+# row was brighter than its labels; Billy wants the strip to read as one
+# bar, so the name block now carries the labels' own ink and the count
+# block keeps the count row's old step down from it (about 0.73).
+BAR_NAME_INK = (126, 134, 131)
+BAR_COUNT_INK = (93, 99, 97)
 
 # the kind's four-stop ramp, as in the heavy build (hue, lightness, sat mult)
 ENV = {
@@ -191,7 +246,7 @@ def cdn_base(ref=None):
 # --------------------------------------------------------------------------- #
 
 def read_pets(path):
-    """placeholder | name | image url | kind | light
+    """placeholder | name | image url | kind | light [| id]
 
     The lite build is placeholder-only on purpose: the heavy build's live
     petpage fetch and its image-measured `kind` are unchanged in
@@ -208,7 +263,14 @@ def read_pets(path):
         if len(bits) < 5:
             raise ValueError("bad placeholder line: " + line)
         _, name, img, kind, light = bits[:5]
-        pets.append({"name": name, "img": img, "kind": kind, "light": light})
+        # THE ID IS OPTIONAL AND IT IS THE LAST FIELD, so every pets file
+        # written before it existed still reads. A pet with no id is a pet
+        # with no link on its picture and nothing else changes.
+        pid = bits[5].strip() if len(bits) > 5 else ""
+        if pid and not pid.isdigit():
+            raise ValueError("the id must be digits: " + line)
+        pets.append({"name": name, "img": img, "kind": kind, "light": light,
+                     "id": pid})
     for i, p in enumerate(pets, 1):
         if p["kind"] not in KINDS:
             raise ValueError("unknown kind %r" % p["kind"])
@@ -321,6 +383,170 @@ def plate_fallback(man, warn):
                         "%s's plate" % (ROOM, key))
             return key, pair
     return None, {}
+
+
+def _unwoff(rel, warn):
+    """A woff2 in fonts/ as a TTF Pillow will open, via a temporary file, so
+    no second copy of the face is ever committed or uploaded."""
+    src = os.path.join(HERE, rel)
+    if not os.path.isfile(src):
+        warn.append("no %s" % rel)
+        return None
+    try:
+        import tempfile
+        from fontTools.ttLib import TTFont
+        f = TTFont(src)
+        f.flavor = None
+        tmp = tempfile.NamedTemporaryFile(suffix=".ttf", delete=False)
+        tmp.close()
+        f.save(tmp.name)
+        return tmp.name
+    except Exception as exc:
+        warn.append("woff2 -> ttf failed for %s (%s: %s)"
+                    % (rel, type(exc).__name__, exc))
+        return None
+
+
+def bar_block(base, text, ink, scale, ttf):
+    """One block of the plate's text row, repainted IN PLATE PIXELS.
+
+    The plate is a capture of type, not type: its glyphs are soft, bloomed
+    and a little heavier than the 500 weight this repo ships. So the text is
+    set at BAR_SS times the plate's own resolution, dilated, brought back
+    down, blurred by a fraction of a plate pixel and given the capture's
+    bloom - and then laid over the plate's OWN pixels, which is why there is
+    no rectangle behind it.
+    """
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    import numpy as np
+    w, h = base.size
+    ss = BAR_SS
+    fs = BAR_EM * scale * ss
+    adv = BAR_CELL * scale * ss
+    font = ImageFont.truetype(ttf, int(round(fs)))
+    m = Image.new("L", (w * ss, h * ss), 0)
+    d = ImageDraw.Draw(m)
+    # MEASURED: the baked glyphs sit on a baseline 21 plate px below the row's
+    # top, which is where the renderer put them.
+    yb = 21.0 * scale * ss
+    sw = int(round(fs * BAR_BOLD))
+    for k, ch in enumerate(text):
+        if ch == " ":
+            continue
+        d.text((k * adv, yb), ch, font=font, fill=255, anchor="ls",
+               stroke_width=sw, stroke_fill=255)
+    m = m.resize((w, h), Image.LANCZOS).filter(
+        ImageFilter.GaussianBlur(BAR_BLUR))
+    glow = m.filter(ImageFilter.GaussianBlur(BAR_GLOW))
+    a = np.clip(np.asarray(m, dtype=np.float64) / 255.0
+                + np.asarray(glow, dtype=np.float64) / 255.0 * BAR_GLOW_A,
+                0, 1)[..., None]
+    b = np.asarray(base.convert("RGB"), dtype=np.float64)
+    col = np.array(ink, dtype=np.float64)[None, None, :]
+    return Image.fromarray(np.uint8(np.round(b * (1 - a) + col * a)), "RGB")
+
+
+def bar_ground(plate, tag, scale, w, h, y0, bx=None):
+    """The block's ground: the row's OWN texture, taken from a span of it
+    with no type in it and tiled - every other copy mirrored, so the noise
+    never repeats on itself and no seam lines up.
+
+    AND THEN LEVELLED TO WHERE IT IS GOING. Billy saw "a faintly darker
+    rectangle" around the count: the clean span is at the left of the row
+    and the left of the row is a shade darker and a shade more magenta than
+    the right of it, so a patch cut from there and dropped at x 1008 showed
+    its edges. bx is the block's own x range; the ground is shifted, per
+    channel, by the difference between its own level and the level of the
+    plate at THAT x, measured in the block's top and bottom margin rows,
+    which are the only rows there with no type in them.
+    """
+    from PIL import Image, ImageOps
+    import numpy as np
+    x0, x1 = BAR_CLEAN[tag]
+    s = lambda v: int(round(v * scale))
+    strip = plate.crop((s(x0), s(y0), s(x1), s(y0) + h))
+    out = Image.new("RGB", (w, h))
+    x, k = 0, 0
+    while x < w:
+        t = strip if k % 2 == 0 else ImageOps.mirror(strip)
+        out.paste(t, (x, 0))
+        x += strip.size[0]
+        k += 1
+    if not bx:
+        return out
+    # Both regions are text-free, so a plain mean is the level of each.
+    nx = BAR_NEAR[tag][bx]
+    tgt = np.asarray(plate.crop((s(nx[0]), s(y0), s(nx[1]), s(y0) + h)),
+                     dtype=float).mean(axis=(0, 1))
+    cur = np.asarray(out, dtype=float).mean(axis=(0, 1))
+    a = np.clip(np.asarray(out, dtype=float) + (tgt - cur)[None, None, :],
+                0, 255)
+    return Image.fromarray(np.uint8(np.round(a)), "RGB")
+
+
+def bar_text_sheets(pets, man, warn):
+    """plates/bar-text-{L,P}.webp: one row of strip a pet, name block beside
+    count block, cut from that pet's own plate and repainted.
+
+    ONE FILE PER ORIENTATION, not one per pet: the page moves a background
+    position instead of fetching a picture, so twenty-three pets cost the
+    bar one download.
+    """
+    out = {}
+    if not man or not pets:
+        return out
+    try:
+        from PIL import Image
+        import numpy  # noqa: F401  (bar_block needs it)
+    except Exception as exc:
+        warn.append("no Pillow/numpy - the bar keeps the plate's baked name "
+                    "and count (%s)" % exc)
+        return out
+    ttf = _unwoff(BAR_FONT, warn)
+    if not ttf:
+        warn.append("no bar font - the bar keeps the plate's baked text")
+        return out
+    for tag in ("L", "P"):
+        if any(not p["bar"].get(tag) for p in pets):
+            warn.append("not every pet has a %s plate - no %s text strip"
+                        % (tag, tag))
+            continue
+        px = man["bar"][tag]["px"]
+        nb, cb = BAR_TXT[tag]
+        first = Image.open(os.path.join(HERE, pets[0]["bar"][tag]["ink"]))
+        scale = first.size[0] / float(px[0])     # plate file px per bar px
+        def S(v):
+            return int(round(v * scale))
+        rw, rh = S(nb[2]) + S(cb[2]), S(nb[3])
+        sheet = Image.new("RGB", (rw, rh * len(pets)))
+        for i, p in enumerate(pets, 1):
+            plate = Image.open(os.path.join(HERE, p["bar"][tag]["ink"])
+                               ).convert("RGB")
+            name = bar_ground(plate, tag, scale, S(nb[2]), S(nb[3]), nb[1],
+                              "name")
+            cnt = bar_ground(plate, tag, scale, S(cb[2]), S(cb[3]), cb[1],
+                             "count")
+            sheet.paste(bar_block(name, bar_name(p, i), BAR_NAME_INK,
+                                  scale, ttf), (0, (i - 1) * rh))
+            sheet.paste(bar_block(cnt, bar_count(i, len(pets)), BAR_COUNT_INK,
+                                  scale, ttf), (S(nb[2]), (i - 1) * rh))
+        rel = BAR_SHEET % tag
+        sheet.save(os.path.join(HERE, rel), "WEBP", quality=88, method=6)
+        out[tag] = {"file": rel, "nw": nb[2], "cw": cb[2], "rows": len(pets),
+                    "bytes": os.path.getsize(os.path.join(HERE, rel))}
+    return out
+
+
+def bar_name(p, i):
+    """THE NAME AND NOTHING ELSE, cut to the 14 cells the plate drew the
+    name block at. Billy, 2026-11-30: "don't put the number next to left
+    side since it has it on the right" - the count lives in the right-hand
+    block and saying it twice was saying it twice."""
+    return re.sub(r"[^A-Za-z0-9 ]", "", p["name"]).upper()[:BAR_NAME_N]
+
+
+def bar_count(i, n):
+    return "%02d / %02d" % (i, n)
 
 
 def attach_plates(pets, man, warn):
@@ -562,6 +788,22 @@ def read_fx(warn):
 # --------------------------------------------------------------------------- #
 
 def _name_font(warn):
+    """THE FACE THE NAMES ARE SAMPLED FROM, as a TTF Pillow will open.
+
+    NAME_FACE is a system face read at BUILD TIME ONLY: the page never names
+    it, never fetches it and does not depend on it, because what ships is the
+    characters and not the letters. If it is not on this machine the shipped
+    woff2 is unwrapped instead and the names come out in the old blackletter,
+    with a warning.
+    """
+    if os.path.isfile(NAME_FACE):
+        return NAME_FACE
+    warn.append("%s is not on this machine - the names fall back to the "
+                "blackletter in %s" % (NAME_FACE, NAME_FONT))
+    return _woff_font(warn)
+
+
+def _woff_font(warn):
     """UnifrakturCook as a TTF Pillow will open. The repo ships the woff2
     the page itself uses; fontTools unwraps it to a temporary file so no
     second copy of the font is ever committed or uploaded."""
@@ -589,10 +831,20 @@ def name_art(text, ttf):
     dense cells and the edge cells, so the page can put a dimmer colour on
     the edges with a second pseudo-element and no second element."""
     from PIL import Image, ImageDraw, ImageFont
+    if NAME_UPPER:
+        text = text.upper()
     px = 360
     font = ImageFont.truetype(ttf, px)
-    im = Image.new("L", (px * max(1, len(text)) + 400, px * 3), 0)
-    ImageDraw.Draw(im).text((200, px), text, font=font, fill=255, anchor="ls")
+    im = Image.new("L", (px * max(1, len(text)) * 2 + 400, px * 3), 0)
+    d = ImageDraw.Draw(im)
+    # ONE LETTER AT A TIME, so the track between them is this build's and not
+    # the face's: at a ten-row cell two letters otherwise share a cell.
+    stroke = int(round(px * NAME_STROKE))
+    x = 200.0
+    for ch in text:
+        d.text((x, px), ch, font=font, fill=255, anchor="ls",
+               stroke_width=stroke, stroke_fill=255)
+        x += d.textlength(ch, font=font) + px * NAME_TRACK
     bb = im.getbbox()
     if not bb:
         return [], [], 0
@@ -601,17 +853,14 @@ def name_art(text, ttf):
     cell_h = h / float(NAME_ROWS)
     cols = max(1, int(round(w / (cell_h * NAME_AR))))
     small = im.resize((cols, NAME_ROWS), Image.BOX)
-    top = len(NAME_RAMP) - 1
     heavy, light = [], []
     for y in range(NAME_ROWS):
         hr, lr = [], []
         for x in range(cols):
             c = small.getpixel((x, y)) / 255.0
-            i = 0 if c < NAME_FLOOR else max(
-                1, min(top, int(round((c ** NAME_GAMMA) * top))))
-            ch = NAME_RAMP[i]
-            hr.append(ch if i >= NAME_HEAVY else " ")
-            lr.append(ch if 0 < i < NAME_HEAVY else " ")
+            # BODY, EDGE, NOTHING. No third tone, no fog.
+            hr.append(NAME_BODY if c >= NAME_T_BODY else " ")
+            lr.append(NAME_EDGE if NAME_T_EDGE <= c < NAME_T_BODY else " ")
         # THE ROWS ARE PADDED, NEVER TRIMMED. Both layers are centred as a
         # block, so a short row would shift that block and the two layers
         # would stop sitting on top of one another.
@@ -688,7 +937,7 @@ def _clip(b, px):
                -100.0 * b[0] / b[2], -100.0 * b[1] / b[3]))
 
 
-def bar_css(a, man):
+def bar_css(a, man, bt=None):
     a(".bzk-bar{position:absolute;left:50%;bottom:var(--bbot);z-index:10;"
       "width:min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad)));"
       "aspect-ratio:var(--bar);height:auto;transform:translateX(-50%)}")
@@ -715,16 +964,17 @@ def bar_css(a, man):
     a(".bzk-nav.bzk-fo{visibility:hidden}")
     if not man:
         return
-    # THE PLATE'S TEXT ROW, COVERED AND SET LIVE. Two blocks of the captured
-    # plate are a lie on a real pet - the name block and the count block -
-    # so each is painted out in the plate's own ground and redrawn as text
-    # in the plate's own font on the plate's own cell grid. The element is
-    # inert: the index links underneath it keep the taps.
-    a(".bzk-ct{position:absolute;inset:0;pointer-events:none}")
-    a(".bzk-ct::before,.bzk-ct::after{position:absolute;display:block;"
-      "background:%s;color:var(--dim);font-family:var(--mono);font-weight:500;"
-      "white-space:pre;overflow:hidden;text-transform:uppercase;"
-      "letter-spacing:0}" % BAR_COVER)
+    # THE PLATE'S TEXT ROW, RE-CUT. Two blocks of the captured plate are a
+    # lie on a real pet - the name block and the count block - and both are
+    # replaced by a strip of plate pixels that build.py drew: the plate's own
+    # ground, the plate's own cell grid, the plate's own softness. One file
+    # an orientation holds every pet's strip and the focus moves the
+    # background down it. The element is inert: the links underneath it keep
+    # the taps.
+    if bt:
+        a(".bzk-ct{position:absolute;inset:0;pointer-events:none}")
+        a('.bzk-ct::before,.bzk-ct::after{content:"";position:absolute;'
+          "display:block;background-repeat:no-repeat}")
     for tag in ("L", "P"):
         g = man["bar"][tag]
         px = g["px"]
@@ -746,14 +996,19 @@ def bar_css(a, man):
                 continue
             rules.append(".bzk-hit .%s{%s;--nm:\"%s\"}" % (cls, _box(b, px), nm))
             rules.append(".bzk-hit .%s > i::before{%s}" % (cls, _clip(b, px)))
-        # the two covered blocks, at this plate's own scale
-        bw = ("min(calc(var(--bw0) * var(--bs)),calc(100vw - 2 * var(--bpad)))")
-        for pseudo, box, var in (("before", BAR_TXT[tag][0], "--ctn"),
-                                 ("after", BAR_TXT[tag][1], "--ctc")):
-            extra = ("font-size:calc(%s * %.6f);line-height:calc(%s * %.6f)"
-                     % (bw, BAR_EM / px[0], bw, box[3] / float(px[0])))
-            rules.append('.bzk-ct::%s{content:var(%s," ");%s}'
-                         % (pseudo, var, _box(box, px, extra)))
+        # the two re-cut blocks: one strip, moved by --cty
+        e = (bt or {}).get(tag)
+        if e:
+            nb, cb = BAR_TXT[tag]
+            full = float(e["nw"] + e["cw"])
+            for pseudo, box, posx in (("before", nb, "0%"),
+                                      ("after", cb, "100%")):
+                extra = ("background-image:url(%s);background-size:%.4f%% %d%%;"
+                         "background-position:%s var(--cty,0%%)"
+                         % (e["file"], 100.0 * full / box[2],
+                            100 * e["rows"], posx))
+                rules.append(".bzk-ct::%s{%s}"
+                             % (pseudo, _box(box, px, extra)))
         if tag == "L":
             for r in rules:
                 a(r)
@@ -773,7 +1028,7 @@ def _mdur(fx):
     return float(((fx or {}).get("morph") or {}).get("dur_s") or 0.4)
 
 
-def build_css(pets, man, rooms, order, fx=None):
+def build_css(pets, man, rooms, order, fx=None, bt=None):
     L = []
     a = L.append
     n = len(pets)
@@ -1047,10 +1302,24 @@ def build_css(pets, man, rooms, order, fx=None):
     # THE REAL IMAGE IS OFF UNTIL THE PET IS FOCUSED. An unfocused pet is
     # its pixel block; the handoff below fades the site's own PNG in when
     # the reveal finishes.
-    a(".bzk-img{z-index:4;opacity:0;animation-name:var(--hon,none);"
+    # A BROKEN IMAGE MUST NOT SPEAK. Billy, 2026-11-30: "why does the name
+    # print over the pet?" - the preview was pointing at a local copy that
+    # the staged tree does not carry, the fetch failed and the browser drew
+    # the alt text over the reveal. The alt stays, because a screen reader
+    # needs it, but it is given no size and no colour, so a failed fetch on
+    # the live page leaves the pixel block and nothing else.
+    a(".bzk-img{z-index:4;opacity:0;color:transparent;font-size:0;"
+      "line-height:0;overflow:hidden;animation-name:var(--hon,none);"
       "animation-duration:.15s;animation-timing-function:linear;"
       "animation-delay:calc(var(--rvd,0s) + var(--T,0s));"
       "animation-fill-mode:forwards}")
+    # THE FOCUSED PET'S PICTURE IS ITS PET PAGE. Billy: "clicking on the
+    # current pet's image should open the pet page". It is one more link in
+    # the same stack as the two step links, a step above them, and it is
+    # display:none until its own pet is the focused one - so a neighbour
+    # still takes a click the way it always did, and the focused pet's
+    # picture, which until now swallowed clicks into a step, opens the page.
+    a(".bzk-pet a.bzk-pp{display:none;z-index:7}")  # beats .bzk-pet a
     a("@keyframes bzk-hand{from{opacity:0}to{opacity:1}}")
     a(".bzk-pet a{position:absolute;top:0;left:0;width:var(--sz);"
       "height:var(--sz);z-index:6;display:block;cursor:pointer}")
@@ -1080,8 +1349,9 @@ def build_css(pets, man, rooms, order, fx=None):
     # dense cells in --text, the edge cells in a dimmer tone behind them.     #
     # The paste therefore carries no letters at all, and the plain name       #
     # stays on the pet's img alt for a screen reader.                         #
-    # --nmk is the per-name vw coefficient: cols * .6em * font-size is        #
-    # NAME_WIDE of the viewport. The 1.2vh term keeps a wide, short window    #
+    # --nmk is ONE coefficient for the whole list: the widest name's         #
+    # cols * .6em * font-size is NAME_WIDE of the viewport, and every other   #
+    # name wears the same cell. The 1.45vh term keeps a wide, short window    #
     # (1280x720, 1920x720) from pushing the block onto the bar.               #
     # ======================================================================= #
     a(".bzk-names{position:absolute;left:0;right:0;"
@@ -1089,26 +1359,41 @@ def build_css(pets, man, rooms, order, fx=None):
     a(".bzk-nm{position:absolute;left:0;right:0;top:0;height:0}")
     a(".bzk-nm::before,.bzk-nm::after{position:absolute;left:50%;top:0;"
       "transform:translateX(-50%);white-space:pre;text-align:left;"
-      "font-family:var(--mono);font-weight:400;line-height:1;"
-      "font-size:min(calc(var(--nmk,1) * var(--nmz,1) * 1vw),1.45vh,15px);"
-      "text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,0 0 4px rgba(0,0,0,.98),0 0 11px rgba(0,0,0,.9);"
+      "font-family:var(--mono);font-weight:500;line-height:1;letter-spacing:0;"
+      "font-size:min(calc(var(--nmk,1) * var(--nmz,1) * 1vw),1.45vh,"
+      + ("%dpx);" % NAME_CAP) +
+      # THE WORD HAS TO WIN AGAINST A MOVING GARDEN. Four hard black offsets
+      # cut the letter out of whatever is behind it, and the two soft halos
+      # under them are the subtle dark backing - no box, no rectangle.
+      "text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,"
+      "-1px -1px 0 #000,0 0 5px rgba(0,0,0,1),0 0 13px rgba(0,0,0,.96),"
+      "0 0 22px rgba(0,0,0,.8);"
       "animation-name:var(--run,none);animation-duration:.4s;"
       "animation-timing-function:linear;animation-fill-mode:both}")
-    a(".bzk-nm::before{z-index:2;color:var(--text)}")
-    a(".bzk-nm::after{z-index:1;color:%s}" % EDGE)
+    # BRIGHT, not dim: the body is near-white, the fringe is the body stepped
+    # back one tone, and nothing on the name is the old grey.
+    # ONE CELL SIZE FOR EVERY NAME. Billy, 2026-11-30: "can you make the
+    # character sizes consistent please?" --nmk used to be per name, so the
+    # vw term fitted EACH name to NAME_WIDE of the window and GUTS came out
+    # at 15 px while OPPENHEIMER came out at 12. It is now one number for the
+    # whole list, taken from the WIDEST name: the longest name is what spans
+    # NAME_WIDE, every shorter name is simply a narrower block of the same
+    # characters, and the cap, the line-height and the tracking are shared.
+    mx = max([(p.get("art") or (None, None, 0))[2] for p in pets] + [1])
+    a("#my-overlay{--nmk:%.4f}" % (NAME_WIDE * 100.0 / (mx * NAME_AR)))
+    a(".bzk-nm::before{z-index:2;color:%s}" % NAME_INK)
+    a(".bzk-nm::after{z-index:1;color:%s}" % NAME_FRINGE)
     a("@keyframes bzk-type{from{opacity:0}to{opacity:1}}")
     for i, p in enumerate(pets, 1):
         art = p.get("art")
         if not art or not art[2]:
             continue
         heavy, light, cols = art
-        k = NAME_WIDE * 100.0 / (cols * NAME_AR)
-        a(".bzk-nm.n%d{--nmk:%.4f}" % (i, k))
         a('.bzk-nm.n%d::before{content:"%s"}' % (i, css_str(heavy)))
         a('.bzk-nm.n%d::after{content:"%s"}' % (i, css_str(light)))
     # ========================= end REPLACEABLE: THE NAME =================== #
 
-    bar_css(a, man)
+    bar_css(a, man, bt)
 
     # ---- the prefetch element --------------------------------------------- #
     # A 1 px element whose background is the NEIGHBOURS' sheet, bar plates
@@ -1174,19 +1459,14 @@ def build_css(pets, man, rooms, order, fx=None):
         a("@media (max-width:620px){.bzk-stage{--lit:url(%s)}}"
           % pets[0]["bar"]["P"]["lit"])
 
-    # WHAT THE BAR SAYS, PER FOCUS. The plate's two text blocks are covered
-    # above; the words that go back on them are the focused pet's, and the
-    # count is the real one - 23, not the six the plate was captured with.
-    # The name block is 14 cells wide, so a name longer than 11 is cut here
-    # rather than spilling over the plate's own rule.
-    def ctn(p, i):
-        nm = re.sub(r'[^A-Za-z0-9 ]', "", p["name"]).upper()
-        return "%s %02d" % (nm[:BAR_NAME_N - 3], i)
-    ctc = "%%02d / %02d" % len(pets)
-    a('.bzk-stage{--ctn:"%s";--ctc:"%s"}' % (ctn(pets[0], 1), ctc % 1))
-    for i, p in enumerate(pets, 1):
-        a('.bzk-pa.f%d:target ~ .bzk-stage{--ctn:"%s";--ctc:"%s"}'
-          % (i, ctn(p, i), ctc % i))
+    # WHICH STRIP THE BAR WEARS, PER FOCUS. One number a pet: the row of the
+    # text sheet that carries this pet's name block and its count block. The
+    # words themselves are pixels now and were drawn at build time.
+    if bt and n > 1:
+        a(".bzk-stage{--cty:0%}")
+        for i in range(2, n + 1):
+            a(".bzk-pa.f%d:target ~ .bzk-stage{--cty:%.4f%%}"
+              % (i, 100.0 * (i - 1) / (n - 1)))
 
     # ---- the state machine ------------------------------------------------- #
     # THREE ANCHORS PER PET. #pN is pet N with no direction (the index strip,
@@ -1222,6 +1502,8 @@ def build_css(pets, man, rooms, order, fx=None):
           "--rvx:bzk-rvx;--rvy:bzk-rvy}" % (sel, f))
         a("%s .bzk-pet:nth-child(%d) > img{opacity:0}" % (sel, f))
         a("%s .bzk-pet:nth-child(%d) .bzk-win{display:block}" % (sel, f))
+        # ONLY THE FOCUSED PET'S PICTURE IS A LINK TO ITS PAGE.
+        a("%s .bzk-pet:nth-child(%d) .bzk-pp{display:block}" % (sel, f))
         a("%s .n%d{visibility:visible;--run:bzk-type}" % (sel, f))
         a("%s .bzk-bp.n%d{display:block}" % (sel, f))
         # THE TINT IS THE ROOM'S, AND THE ROOM IS THE SAME ROOM. An
@@ -1391,15 +1673,23 @@ def bar_html(pets, man):
 
 
 def pet_html(i, p, local):
-    src = p["rel"] if local else p["img"]
+    # THE PICTURE IS THE SITE'S OWN URL IN BOTH BUILDS. The preview used to
+    # point at pets/, which rsync does not stage, so the preview showed a
+    # broken image where the live page shows a pet. local only ever meant
+    # "this file sits next to its assets", and the pet art never did.
+    src = p["img"]
     o = ['<div class="bzk-pet"><u class="bzk-closed"></u>']
     if p.get("rev"):
         o.append('<span class="bzk-win"><i class="bzk-sr">'
                  '<b class="bzk-sh"></b></i></span>')
     o.append('<img class="bzk-img" src="%s" alt="%s">'
              '<a class="bzk-sf" href="#p%da"></a>'
-             '<a class="bzk-sb" href="#p%db"></a></div>'
+             '<a class="bzk-sb" href="#p%db"></a>'
              % (esc(src), esc(p["name"]), i, i))
+    if p.get("id"):
+        o.append('<a class="bzk-pp" href="%s/petpages/?id=%s"></a>'
+                 % (PREFIX, esc(p["id"])))
+    o.append("</div>")
     return "".join(o)
 
 
@@ -1552,6 +1842,7 @@ def main(argv=None):
     fx = read_fx(warn)
     man = read_plates(warn)
     attach_plates(pets, man, warn)
+    bt = bar_text_sheets(pets, man, warn)
     rooms = read_rooms(warn)
     if not rooms:
         sys.exit("no room loops in " + ROOM_DIR)
@@ -1559,7 +1850,7 @@ def main(argv=None):
     for w in warn:
         print("WARNING:", w)
 
-    css = build_css(pets, man, rooms, order, fx)
+    css = build_css(pets, man, rooms, order, fx, bt)
     paste = '<link rel="stylesheet" href="%sprofile%s.css">\n%s\n' \
             % (cdn_base(), tag, body(pets, man, rooms, order, local=False))
     check_paste(paste)
