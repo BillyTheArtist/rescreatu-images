@@ -43,4 +43,5 @@ placeholder | Orgy | https://media.rescreatu.com/pets/57/achromatic/effect-stard
 placeholder | Old | https://media.rescreatu.com/pets/45/albino/adult.png | garden | right | 226672
 placeholder | Glass | https://media.rescreatu.com/pets/56/albino/adult.png | garden | left | 933974
 placeholder | Mushishi | https://media.rescreatu.com/pets/41/albino/adult.png | garden | right | 3128968
-placeholder | Ichabod | https://media.rescreatu.com/pets/42/black/adult.png | garden | left | 2790819
+placeholder | Graveyard | https://media.rescreatu.com/pets/23/achromatic/effect-undead.png | garden | left | 2864653
+placeholder | Ichabod | https://media.rescreatu.com/pets/42/black/adult.png | garden | right | 2790819
