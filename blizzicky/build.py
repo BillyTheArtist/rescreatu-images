@@ -1320,6 +1320,9 @@ def build_css(pets, man, rooms, order, fx=None, bt=None):
     # still takes a click the way it always did, and the focused pet's
     # picture, which until now swallowed clicks into a step, opens the page.
     a(".bzk-pet a.bzk-pp{display:none;z-index:7}")  # beats .bzk-pet a
+    # ANY FOCUS STATE SWITCHES OFF THE DEFAULT (PET 1) LINK; the per-state
+    # rule (.bzk-pa.fN:target, one class more) switches the right one back on.
+    a(".bzk-pa:target ~ .bzk-stage .bzk-pet a.bzk-pp{display:none}")
     a("@keyframes bzk-hand{from{opacity:0}to{opacity:1}}")
     a(".bzk-pet a{position:absolute;top:0;left:0;width:var(--sz);"
       "height:var(--sz);z-index:6;display:block;cursor:pointer}")
