@@ -26,7 +26,7 @@ placeholder | Fable | https://media.rescreatu.com/pets/33/albino/adult.png | gar
 placeholder | Corpse | https://media.rescreatu.com/pets/33/black/effect-cosmic.png | garden | left | 1143044
 placeholder | Tattoo | https://media.rescreatu.com/pets/33/black/adult.png | garden | right | 3519849
 placeholder | Taboo | https://media.rescreatu.com/pets/30/achromatic/adult.png | garden | left | 3639548
-placeholder | Guts | https://media.rescreatu.com/pets/2/black/adult.png | garden | right
+placeholder | Guts | https://media.rescreatu.com/pets/2/black/adult.png | garden | right | 556323
 placeholder | Griffith | https://media.rescreatu.com/pets/13/albino/adult.png | garden | left | 947866
 placeholder | Femto | https://media.rescreatu.com/pets/39/black/adult.png | garden | right | 2712576
 placeholder | Perversion | https://media.rescreatu.com/pets/39/achromatic/adult.png | garden | left | 3526945
