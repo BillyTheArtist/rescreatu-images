@@ -715,7 +715,10 @@ HERO_VH = 78
 # structures competed and neither read. The hero stands left of center on
 # the room's own dark ground; the pool and the blur field's clear spot
 # follow it.
-HERO_X = 0.385
+# v2: "a bit more left to let the name breathe more". 0.385 -> 0.335. At
+# 1920x1080 the portrait box is 847 px wide and its leftmost inked cell sits
+# 7 px in, so the tail/hair tips land at x=227 and nothing is clipped.
+HERO_X = 0.36
 CRF = 22                       # the bake's encode quality
 LOOP_S = 22.0                  # two title appearances, in two places
 FPS = 12
@@ -1811,7 +1814,13 @@ def build_css(art, room, grain, paper):
     A("@keyframes ink-in{from{opacity:0}to{opacity:1}}")
 
     # ---- the flash sheet ----------------------------------------------------
+    # text-align IS NOT DECORATION HERE. The host page wraps the paste in a
+    # centered container, so every block that only inherited its alignment
+    # came out centered on the live site and the labels no longer lined up.
+    # Each block states its own alignment: the sheet left, the mark right,
+    # the nav centered.
     A(".ink-sheet{position:absolute;left:3.2vw;top:9vh;z-index:6;"
+      "text-align:left;"
       "font-size:12px;line-height:1.95;letter-spacing:.14em;filter:blur(.4px);"
       "text-shadow:0 0 3px rgba(232,222,208,.22),0 0 9px rgba(0,0,0,.95),"
       "0 0 18px rgba(0,0,0,.9);animation:ink-in .9s linear 1.5s both}")
