@@ -13,8 +13,8 @@
 #
 #   ink/age.css            Tattoo,    base 1793
 #   ink-fable/age.css      Fable,     base 1743
-#   ink-graveyard/age.css  Graveyard, base 1888
-#   ink-tragedy/age.css    Tragedy,   base 748
+#   ink-graveyard/age.css  Graveyard, base 1887
+#   ink-tragedy/age.css    Tragedy,   base 747
 #
 # All of them are written every run and committed together, so no two
 # pages can drift a day apart. TO ADD A PET: one line in the PETS list in
@@ -62,8 +62,8 @@ jobs:
           BASE_DATE = datetime.date(2026, 12, 7)
           PETS = [("ink/age.css", 1793),
                   ("ink-fable/age.css", 1743),
-                  ("ink-graveyard/age.css", 1888),
-                  ("ink-tragedy/age.css", 748)]
+                  ("ink-graveyard/age.css", 1887),
+                  ("ink-tragedy/age.css", 747)]
           today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
           for path, base in PETS:
               days = base + (today - BASE_DATE).days
