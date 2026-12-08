@@ -1,9 +1,9 @@
 @font-face{font-family:"INKMono";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"INKMono";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
-#my-overlay{--ink:#07080a;--bone:#dfe3dc;--dim:#7d8a80;--line:#222821;--red:#8a76a6;--gold:#a8b894;--mono:"INKMono",ui-monospace,monospace;--nmk:0.5591;--hero:78vh;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999999999;background:var(--ink);overflow:hidden;font-family:var(--mono);color:var(--bone);-webkit-font-smoothing:antialiased}
+#my-overlay{--ink:#06070a;--bone:#dfe3e6;--dim:#7f8a90;--line:#1f2529;--red:#8f7ab3;--gold:#c9d2d6;--mono:"INKMono",ui-monospace,monospace;--nmk:0.5591;--hero:78vh;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999999999;background:var(--ink);overflow:hidden;font-family:var(--mono);color:var(--bone);-webkit-font-smoothing:antialiased}
 #ink-boot{z-index:80;animation:ink-off .34s linear .20s forwards;pointer-events:none}
 @keyframes ink-off{to{opacity:0;visibility:hidden}}
-.ink-wall{position:absolute;inset:0;z-index:0;background:url(assets/poster-cathedral.webp) center center / cover no-repeat var(--ink)}
+.ink-wall{position:absolute;inset:0;z-index:0;background:url(assets/poster-gyard.webp) center center / cover no-repeat var(--ink)}
 #my-overlay .ink-wall > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;image-rendering:auto}
 .ink-stage{position:absolute;inset:0;z-index:2;mix-blend-mode:screen}
 .nm-strip{position:absolute;left:0;right:0;top:3.0vh;z-index:6;text-align:center;pointer-events:none;mix-blend-mode:screen;animation:ink-in .9s linear .25s both}
@@ -14,7 +14,7 @@
 .ink-sheet span{display:block;color:var(--dim);white-space:pre}
 .ink-sheet span i{color:var(--bone);font-style:normal}
 .ink-sheet span i.ink-age{color:var(--dim);font-style:normal}
-.ink-age::after{content:"1888 DAYS"}
+.ink-age::after{content:"1887 DAYS"}
 .ink-sheet u{display:block;text-decoration:none;color:var(--line);border-top:1px solid var(--line);margin:9px 0 8px;width:190px}
 .ink-slot span i,.ink-slot i{color:var(--dim)}
 .ink-slot b{color:var(--line)}
