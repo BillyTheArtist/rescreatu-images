@@ -1,0 +1,73 @@
+####
+# Tattoo's age, once a day.
+#
+# The pet page is plain HTML and CSS with no script of any kind, so the
+# number cannot be computed in the browser. Instead ink/age.css holds one
+# rule, the page loads it after tattoo.css, and this workflow rewrites it
+# every morning and purges the CDN copy.
+#
+# The count is DATE-ANCHORED, not incremented: age = 1793 + (today minus
+# 2026-12-07) in whole days, in Billy's own timezone. A skipped or failed
+# run therefore corrects itself on the next one.
+####
+name: Tattoo age
+
+on:
+  schedule:
+    - cron: "10 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tattoo-age
+  cancel-in-progress: false
+
+jobs:
+  age:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Compute the age and rewrite ink/age.css
+        id: age
+        run: |
+          set -euo pipefail
+          DAYS=$(python3 - <<'PY'
+          import datetime
+          from zoneinfo import ZoneInfo
+          BASE = 1793
+          BASE_DATE = datetime.date(2026, 12, 7)
+          today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+          print(BASE + (today - BASE_DATE).days)
+          PY
+          )
+          printf '.ink-age::after{content:"%s DAYS"}\n' "$DAYS" > ink/age.css
+          echo "days=$DAYS" >> "$GITHUB_OUTPUT"
+          cat ink/age.css
+
+      - name: Commit if the number moved
+        id: commit
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- ink/age.css; then
+            echo "unchanged, nothing to commit"
+            echo "pushed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name=BillyTheArtist \
+              -c user.email=BillyTheArtist@users.noreply.github.com \
+              commit -m "Update Tattoo age" -- ink/age.css
+          git push origin HEAD:main
+          echo "pushed=yes" >> "$GITHUB_OUTPUT"
+
+      - name: Purge the jsDelivr cache
+        if: steps.commit.outputs.pushed == 'yes'
+        run: |
+          set -euo pipefail
+          curl -fsS -o /dev/null \
+            "https://purge.jsdelivr.net/gh/BillyTheArtist/rescreatu-images@main/ink/age.css"
+          echo "purged"
