@@ -15,6 +15,7 @@
 #   ink-fable/age.css      Fable,     base 1743
 #   ink-graveyard/age.css  Graveyard, base 1887
 #   ink-tragedy/age.css    Tragedy,   base 747
+#   ink-griffith/age.css   Griffith,  base 1559
 #
 # All of them are written every run and committed together, so no two
 # pages can drift a day apart. TO ADD A PET: one line in the PETS list in
@@ -47,6 +48,7 @@ jobs:
         ink-fable/age.css
         ink-graveyard/age.css
         ink-tragedy/age.css
+        ink-griffith/age.css
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,7 +65,8 @@ jobs:
           PETS = [("ink/age.css", 1793),
                   ("ink-fable/age.css", 1743),
                   ("ink-graveyard/age.css", 1887),
-                  ("ink-tragedy/age.css", 747)]
+                  ("ink-tragedy/age.css", 747),
+                  ("ink-griffith/age.css", 1559)]
           today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
           for path, base in PETS:
               days = base + (today - BASE_DATE).days
