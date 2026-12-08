@@ -138,6 +138,42 @@ def bake_pets(verbose=True, reuse=False):
     return done, missing
 
 
+def repad_pets():
+    """THE HOVER MUST NOT MOVE A PIXEL.
+
+    letter_image crops to the art's own bounding box, but the site serves
+    every creature on a 200 x 200 square with its own padding. Swapping one
+    for the other on hover therefore changed the aspect, the height and the
+    scale, and whole rows jumped - Billy: "the pets also jump like crazy on
+    hover". Each lettered WebP is put back on the square its source came
+    from, at the same place and the same scale, so the two states are the
+    same geometry and only the pixels differ.
+    """
+    out = 336
+    tot = 0
+    for path, (k, _sz, _b) in sorted(bake_index.items()):
+        src = Image.open(os.path.join(PETS_SRC, src_name(path))).convert("RGBA")
+        bb = src.getbbox()
+        if not bb:
+            continue
+        sc = out / float(src.width)              # the sources are all square
+        w = max(1, int(round((bb[2] - bb[0]) * sc)))
+        h = max(1, int(round((bb[3] - bb[1]) * sc)))
+        f = os.path.join(PETS_OUT, k + ".webp")
+        im = Image.open(f).convert("RGBA")
+        if im.size == (out, out):                # already square, leave it
+            tot += os.path.getsize(f)
+            continue
+        canvas = Image.new("RGBA", (out, out), (0, 0, 0, 0))
+        canvas.alpha_composite(im.resize((w, h), Image.LANCZOS),
+                               (int(round(bb[0] * sc)), int(round(bb[1] * sc))))
+        canvas.save(f, "WEBP", quality=34, method=4)
+        tot += os.path.getsize(f)
+    print("pets repadded: %d x %d square, %d bytes (%.2f MB)"
+          % (out, out, tot, tot / 1048576.0))
+    return tot
+
+
 def wall_tile():
     """OPTION 7: the room made of the collection. A large, dim, blurred
     sheet of the baked creatures that drifts across two minutes - the
@@ -196,7 +232,7 @@ def bake_title():
     w, h = NM.strip("title", 184, 14)
     # NM names its output name-<tag>.mp4; this page calls it what it is.
     os.replace(os.path.join(ASSETS, "name-title.mp4"),
-               os.path.join(ASSETS, "title.mp4"))
+               os.path.join(ASSETS, "head.mp4"))
     return w, h
 
 
@@ -287,9 +323,9 @@ def build_css(base, pets, room=None, wall=False):
     A_("#content #body h1,#content h1{visibility:visible;position:absolute;"
        "width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;"
        "clip-path:inset(50%);white-space:nowrap;border:0}")
-    A_(".sr-title{display:block;margin:0 auto 2.2rem;text-align:center;"
+    A_(".sr-head{display:block;margin:0 auto 2.2rem;text-align:center;"
        "isolation:auto}")
-    A_(".sr-title video{display:block;margin:0 auto;"
+    A_(".sr-head video{display:block;margin:0 auto;"
        "width:min(94%,1160px);height:auto;mix-blend-mode:screen;"
        "filter:brightness(1.45) saturate(.95);"
        "animation:sr-in 1.1s linear .2s both}")
@@ -330,8 +366,10 @@ def build_css(base, pets, room=None, wall=False):
     A_("#content #body center{display:flex;flex-direction:column;"
        "align-items:center;width:100%}")
     A_("#content #body center>h1{order:1}")
-    A_("#content #body center>.sr-title{order:2;width:100%}")
+    A_("#content #body center>.sr-head{order:2;width:100%}")
     A_("#content #body center>table{order:3}")
+    # The live site draws a border on this table; kill it everywhere.
+    A_('#content #body center>table,#content #body center>table tbody,#content #body center>table tr,#content #body center>table td,#content #body center>table th{border:0 none!important;outline:0!important;box-shadow:none!important}')
     A_("#content #body center>.sr-foot{order:4}")
     A_("#content #body center>p,#content #body center>style,"
        "#content #body center>form{order:5}")
@@ -347,15 +385,15 @@ def build_css(base, pets, room=None, wall=False):
     A_("#content #body center>table td:not([align]):not([colspan])>a"
        "{display:block;width:%dpx}" % PET_W)
     A_("#content #body center>table td:not([colspan])>a>img{display:block;"
-       "width:%dpx !important;"
-       "height:auto;max-height:%dpx;object-fit:contain;border:0;"
+       "width:%dpx !important;height:%dpx !important;"
+       "object-fit:contain;border:0;"
        "image-rendering:auto;"
        # the creatures NOT in Billy's list keep the site art, restrained:
        # darker and quieter, never a glyph pattern laid over them
        "filter:saturate(.62) brightness(.82) contrast(1.06);"
        "transition:filter .5s linear,opacity .5s linear;"
        "animation:sr-breathe 19s ease-in-out infinite}"
-       % (PET_W, int(PET_W * 1.15)))
+       % (PET_W, PET_W))
     A_("@keyframes sr-breathe{0%{opacity:.93}50%{opacity:1}100%{opacity:.93}}")
     A_("#content #body center>table td:not([colspan])>a:hover>img,"
        "#content #body center>table td:not([colspan])>a:focus>img{"
@@ -465,7 +503,7 @@ def body(base, local, css_name="showroom.css", room=None):
              % (css_name if local else base + css_name))
     o.append('<div class="sr-bg"><video src="%sroom-%s.mp4" autoplay loop '
              'muted playsinline></video></div>' % (a, room or ROOM))
-    o.append('<div class="sr-title"><video src="%stitle.mp4" autoplay loop '
+    o.append('<div class="sr-head"><video src="%shead.mp4" autoplay loop '
              "muted playsinline></video></div>" % a)
     o.append('<u class="sr-paper"></u><u class="sr-grain"></u>'
              '<u class="sr-scan"></u><u class="sr-vig"></u>')
@@ -638,6 +676,8 @@ def main():
         print("title strip  : %s, %d x %d px" % (TITLE_WORD, tw, th))
 
     pets, missing = bake_pets(reuse=args.no_bake)
+    globals()['bake_index'] = pets
+    repad_pets()
     wall_tile()
 
     css = build_css(base, pets)
@@ -682,7 +722,7 @@ def main():
     first = (os.path.getsize(os.path.join(HERE, "showroom.css"))
              + sum(os.path.getsize(os.path.join(ASSETS, f))
                    for f in ("room-%s.mp4" % ROOM, "room-%s-poster.webp" % ROOM,
-                             "title.mp4",
+                             "head.mp4",
                              "paper.webp", "grain.webp", "dead-omni.png",
                              "black-omni.png", FONT_WOFF, FONT_WOFF5)))
     print("paste chars  : %d" % len(paste))
