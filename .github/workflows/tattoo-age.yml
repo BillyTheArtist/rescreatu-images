@@ -1,15 +1,23 @@
 ####
-# Tattoo's age, once a day.
+# The pet pages' ages, once a day.
 #
-# The pet page is plain HTML and CSS with no script of any kind, so the
-# number cannot be computed in the browser. Instead ink/age.css holds one
-# rule, the page loads it after tattoo.css, and this workflow rewrites it
-# every morning and purges the CDN copy.
+# A pet page is plain HTML and CSS with no script of any kind, so the
+# number cannot be computed in the browser. Instead each page has its own
+# one-rule age.css, the page loads it after its own stylesheet, and this
+# workflow rewrites every one of them each morning and purges the CDN
+# copies.
 #
-# The count is DATE-ANCHORED, not incremented: age = 1793 + (today minus
+# The count is DATE-ANCHORED, not incremented: age = BASE + (today minus
 # 2026-12-07) in whole days, in Billy's own timezone. A skipped or failed
 # run therefore corrects itself on the next one.
+#
+#   ink/age.css        Tattoo, base 1793
+#   ink-fable/age.css  Fable,  base 1743
+#
+# Both are written every run and committed together, so the two pages can
+# never drift a day apart.
 ####
+
 name: Tattoo age
 
 on:
@@ -32,35 +40,37 @@ jobs:
         with:
           ref: main
 
-      - name: Compute the age and rewrite ink/age.css
+      - name: Compute the ages and rewrite every age.css
         id: age
         run: |
           set -euo pipefail
-          DAYS=$(python3 - <<'PY'
+          python3 - <<'PY'
           import datetime
           from zoneinfo import ZoneInfo
-          BASE = 1793
           BASE_DATE = datetime.date(2026, 12, 7)
+          PETS = [("ink/age.css", 1793), ("ink-fable/age.css", 1743)]
           today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
-          print(BASE + (today - BASE_DATE).days)
+          for path, base in PETS:
+              days = base + (today - BASE_DATE).days
+              with open(path, "w", encoding="utf-8") as fh:
+                  fh.write('.ink-age::after{content:"%d DAYS"}\n' % days)
           PY
-          )
-          printf '.ink-age::after{content:"%s DAYS"}\n' "$DAYS" > ink/age.css
-          echo "days=$DAYS" >> "$GITHUB_OUTPUT"
-          cat ink/age.css
+          for f in ink/age.css ink-fable/age.css; do
+            echo "$f: $(cat "$f")"
+          done
 
-      - name: Commit if the number moved
+      - name: Commit if either number moved
         id: commit
         run: |
           set -euo pipefail
-          if git diff --quiet -- ink/age.css; then
+          if git diff --quiet -- ink/age.css ink-fable/age.css; then
             echo "unchanged, nothing to commit"
             echo "pushed=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git -c user.name=BillyTheArtist \
               -c user.email=BillyTheArtist@users.noreply.github.com \
-              commit -m "Update Tattoo age" -- ink/age.css
+              commit -m "Update pet ages" -- ink/age.css ink-fable/age.css
           git push origin HEAD:main
           echo "pushed=yes" >> "$GITHUB_OUTPUT"
 
@@ -68,6 +78,8 @@ jobs:
         if: steps.commit.outputs.pushed == 'yes'
         run: |
           set -euo pipefail
-          curl -fsS -o /dev/null \
-            "https://purge.jsdelivr.net/gh/BillyTheArtist/rescreatu-images@main/ink/age.css"
-          echo "purged"
+          base="https://purge.jsdelivr.net/gh/BillyTheArtist/rescreatu-images@main"
+          for p in ink/age.css ink-fable/age.css; do
+            curl -fsS -o /dev/null "$base/$p"
+            echo "purged $p"
+          done
