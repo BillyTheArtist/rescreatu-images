@@ -11,11 +11,15 @@
 # 2026-12-07) in whole days, in Billy's own timezone. A skipped or failed
 # run therefore corrects itself on the next one.
 #
-#   ink/age.css        Tattoo, base 1793
-#   ink-fable/age.css  Fable,  base 1743
+#   ink/age.css            Tattoo,    base 1793
+#   ink-fable/age.css      Fable,     base 1743
+#   ink-graveyard/age.css  Graveyard, base 1888
+#   ink-tragedy/age.css    Tragedy,   base 748
 #
-# Both are written every run and committed together, so the two pages can
-# never drift a day apart.
+# All of them are written every run and committed together, so no two
+# pages can drift a day apart. TO ADD A PET: one line in the PETS list in
+# the first step and one in the PATHS list in the other two. Nothing else
+# in this file is per-pet.
 ####
 
 name: Tattoo age
@@ -35,6 +39,14 @@ concurrency:
 jobs:
   age:
     runs-on: ubuntu-latest
+    # THE PET LIST, once. Add a pet here and in the PETS list in the first
+    # step's python; the commit and the purge then follow by themselves.
+    env:
+      PATHS: >-
+        ink/age.css
+        ink-fable/age.css
+        ink-graveyard/age.css
+        ink-tragedy/age.css
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,29 +60,32 @@ jobs:
           import datetime
           from zoneinfo import ZoneInfo
           BASE_DATE = datetime.date(2026, 12, 7)
-          PETS = [("ink/age.css", 1793), ("ink-fable/age.css", 1743)]
+          PETS = [("ink/age.css", 1793),
+                  ("ink-fable/age.css", 1743),
+                  ("ink-graveyard/age.css", 1888),
+                  ("ink-tragedy/age.css", 748)]
           today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
           for path, base in PETS:
               days = base + (today - BASE_DATE).days
               with open(path, "w", encoding="utf-8") as fh:
                   fh.write('.ink-age::after{content:"%d DAYS"}\n' % days)
           PY
-          for f in ink/age.css ink-fable/age.css; do
+          for f in $PATHS; do
             echo "$f: $(cat "$f")"
           done
 
-      - name: Commit if either number moved
+      - name: Commit if any number moved
         id: commit
         run: |
           set -euo pipefail
-          if git diff --quiet -- ink/age.css ink-fable/age.css; then
+          if git diff --quiet -- $PATHS; then
             echo "unchanged, nothing to commit"
             echo "pushed=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git -c user.name=BillyTheArtist \
               -c user.email=BillyTheArtist@users.noreply.github.com \
-              commit -m "Update pet ages" -- ink/age.css ink-fable/age.css
+              commit -m "Update pet ages" -- $PATHS
           git push origin HEAD:main
           echo "pushed=yes" >> "$GITHUB_OUTPUT"
 
@@ -79,7 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           base="https://purge.jsdelivr.net/gh/BillyTheArtist/rescreatu-images@main"
-          for p in ink/age.css ink-fable/age.css; do
+          for p in $PATHS; do
             curl -fsS -o /dev/null "$base/$p"
             echo "purged $p"
           done
