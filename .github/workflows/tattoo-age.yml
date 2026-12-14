@@ -16,6 +16,7 @@
 #   ink-graveyard/age.css  Graveyard, base 1887
 #   ink-tragedy/age.css    Tragedy,   base 747
 #   ink-griffith/age.css   Griffith,  base 1559
+#   profile-ink/age.css    the profile, 24 pets, bases in the PROFILE list
 #
 # All of them are written every run and committed together, so no two
 # pages can drift a day apart. TO ADD A PET: one line in the PETS list in
@@ -49,6 +50,7 @@ jobs:
         ink-graveyard/age.css
         ink-tragedy/age.css
         ink-griffith/age.css
+        profile-ink/age.css
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,6 +74,36 @@ jobs:
               days = base + (today - BASE_DATE).days
               with open(path, "w", encoding="utf-8") as fh:
                   fh.write('.ink-age::after{content:"%d DAYS"}\n' % days)
+          # The profile: one file, one rule per pet, keyed on the pet id.
+          PROFILE = [
+              (895548, 747),
+              (680574, 1743),
+              (1143044, 3666),
+              (3519849, 1793),
+              (3639548, 1653),
+              (556323, 1600),
+              (947866, 1559),
+              (2712576, 3176),
+              (3526945, 1805),
+              (3107328, 2691),
+              (785982, 1143),
+              (956755, 1136),
+              (2754270, 2724),
+              (2193967, 1656),
+              (2755445, 3292),
+              (958786, 1357),
+              (976222, 446),
+              (796797, 1791),
+              (3524678, 1785),
+              (226672, 4892),
+              (933974, 818),
+              (3128968, 2186),
+              (2864653, 1887),
+              (2790819, 3179)]
+          with open("profile-ink/age.css", "w", encoding="utf-8") as fh:
+              for pid, base in PROFILE:
+                  days = base + (today - BASE_DATE).days
+                  fh.write('.bzk-a%d::after{content:"  %d DAYS"}\n' % (pid, days))
           PY
           for f in $PATHS; do
             echo "$f: $(cat "$f")"

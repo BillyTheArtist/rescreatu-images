@@ -1,0 +1,26 @@
+# Profile pets in profile order, read from the site 2026-12-14 (New York date).
+# id | name | species | color | hatched | age base | base date | art path under media.rescreatu.com/pets/
+895548 | Tragedy | OMNI | ACHROMATIC | PREHISTORIC | 747 | 2026-12-07 | 33//achromatic/adult.png
+680574 | Fable | OMNI | ALBINO | PREHISTORIC | 1743 | 2026-12-07 | 33//albino/adult.png
+1143044 | Corpse | OMNI | BLACK | 2009-05-27 | 3666 | 2026-12-07 | 33//black/effect-cosmic.png
+3519849 | Tattoo | OMNI | BLACK | 2020-11-18 | 1793 | 2026-12-07 | 33//black/adult.png
+3639548 | Taboo | KIOKA | ACHROMATIC | 2021-07-19 | 1653 | 2026-12-07 | 30//achromatic/adult.png
+556323 | Guts | ZENIRIX | BLACK | PREHISTORIC | 1600 | 2026-12-07 | 2//black/adult.png
+947866 | Griffith | MIRABILIS | ALBINO | PREHISTORIC | 1559 | 2026-12-07 | 13//albino/adult.png
+2712576 | Femto | AERIX | BLACK | 2014-08-26 | 3176 | 2026-12-07 | 39//black/adult.png
+3526945 | Perversion | AERIX | ACHROMATIC | 2020-11-30 | 1805 | 2026-12-07 | 39//achromatic/adult.png
+3107328 | Prayer | AERIX | ALBINO | 2018-01-01 | 2691 | 2026-12-07 | 39//albino/adult.png
+785982 | Dirt | MEIKO | SEPIA | PREHISTORIC | 1143 | 2026-12-07 | 4//sepia/effect-ageless-middle.png
+956755 | Christ | MEIKO | BLONDE | PREHISTORIC | 1136 | 2026-12-07 | 4//blonde/effect-derp.png
+2754270 | Arbok | NOCTIS | BLACK | 2014-12-23 | 2724 | 2026-12-07 | 53//black/adult.png
+2193967 | Cobra | NOCTIS | ALBINO | 2012-01-05 | 1656 | 2026-12-07 | 53//albino/adult.png
+2755445 | Bane | NOCTIS | ACHROMATIC | 2014-12-26 | 3292 | 2026-12-07 | 53//achromatic/effect-cosmic.png
+958786 | Infinity | GALTA | SILVER | PREHISTORIC | 1357 | 2026-12-07 | 54//silver/effect-ageless-middle.png
+976222 | Oppenheimer | GALTA | ACHROMATIC | PREHISTORIC | 446 | 2026-12-07 | 54//achromatic/adult.png
+796797 | Ill | CYANCU | ALBINO | PREHISTORIC | 1791 | 2026-12-07 | 57//albino/effect-stardust.png
+3524678 | Orgy | CYANCU | ACHROMATIC | 2020-11-26 | 1785 | 2026-12-07 | 57//achromatic/effect-stardust.png
+226672 | Old | WYRAE | ALBINO | PREHISTORIC | 4892 | 2026-12-07 | 45//albino/adult.png
+933974 | Glass | DRACHID | ALBINO | PREHISTORIC | 818 | 2026-12-07 | 56//albino/adult.png
+3128968 | Mushishi | CYID | ALBINO | 2018-03-11 | 2186 | 2026-12-07 | 41//albino/adult.png
+2864653 | Graveyard | EBILIA | ACHROMATIC | 2015-11-12 | 1887 | 2026-12-07 | 23//achromatic/effect-undead.png
+2790819 | Ichabod | IVIK | BLACK | 2015-03-30 | 3179 | 2026-12-07 | 42//black/adult.png
